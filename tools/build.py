@@ -52,6 +52,7 @@ def slim(x):
         date=d, first=min([v for v in (d, rel.get('original_release_date'), rel.get('original_steam_release_date')) if v] or [0]),
         show=rel.get('coming_soon_display'), af=a.get('asset_url_format'), cap=a.get('library_capsule'),
         shots=[s['filename'] for s in x.get('screenshots', {}).get('all_ages_screenshots', [])][:6],
+        mature=[s['filename'] for s in x.get('screenshots', {}).get('mature_content_screenshots', [])][:4],
         mode=('s' if 2 in c else '') + ('c' if c & {9, 38, 39, 48} else '') + ('p' if c & {1, 20, 36, 47, 49, 37} else ''),
         cd=x.get('content_descriptorids', []), free=bool(x.get('is_free')))
 
@@ -76,15 +77,15 @@ def steam_soon():
     return sorted([g for g in found if g['show'] and (g['date'] > NOW or not g['date'])], key=lambda g: pos[g['id']])
 
 NOTGAME = {'Hentai', 'NSFW', 'Utilities', 'Software', 'Animation & Modeling', 'Design & Illustration', 'Game Development', 'Video Production', 'Benchmark', 'Audio Production', 'Photo Editing', 'Web Publishing', 'Education', 'Software Training'}
-BADNAME = re.compile(r'playtest|dedicated server|\bdemo\b|soundtrack|\bost\b|artbook|art book|public test|\bSDK\b|wallpaper|prologue|\bbundle\b|season pass|\bDLC\b|starter pack|expansion pass|\bbeta\b|test server|\balpha \d|hitler|nazi\b|netanyahu|putin|trump\b|epstein|\bsex|hentai|cuck|for girls|tentacle|\berotic|\bnude', re.I)
+BADNAME = re.compile(r'playtest|dedicated server|\bdemo\b|soundtrack|\bost\b|artbook|art book|public test|\bSDK\b|wallpaper|prologue|\bbundle\b|season pass|\bDLC\b|starter pack|expansion pass|\bbeta\b|test server|\balpha \d|hitler|nazi\b|netanyahu|putin|trump\b|epstein|\bsex|hentai|cuck|for girls|tentacle|being a dik|\berotic|\bnude', re.I)
 
 KEEP = set(json.load(open(os.path.join(ROOT, 'tools', 'keep.json'))))   # games people may already have rated
 
 def ok(g, shots=4):
-    if g['id'] in KEEP and g['cap'] and g['af'] and g['shots'] and g['tags']: return True
+    if g['id'] in KEEP and g['cap'] and g['af'] and g['tags']: return True
     t = [a for a, _ in g['tags']]
     return not ({3, 4} & set(g['cd']) or NOTGAME & set(t) or {'Sexual Content', 'Nudity'} & set(t[:9]) and g['n'] < 60000
-                or len(g['shots']) < shots or not g['cap'] or not g['af'] or len(t) < 5
+                or len(g['shots']) < shots and g['n'] < 1500 or not g['cap'] or not g['af'] or len(t) < 5
                 or not re.search('[A-Za-z]{2}', g['name']) or BADNAME.search(g['name']))
 
 
@@ -102,6 +103,7 @@ SHORT = {'PC': 'PC', 'PlayStation 5': 'PS5', 'PlayStation 4': 'PS4', 'PlayStatio
          'Xbox Series S/X': 'Xbox Series', 'Xbox One': 'Xbox One', 'Xbox 360': 'Xbox 360', 'Xbox': 'Xbox', 'Nintendo Switch': 'Switch', 'Nintendo Switch 2': 'Switch 2',
          'Wii U': 'Wii U', 'Wii': 'Wii', 'GameCube': 'GameCube', 'Nintendo 64': 'N64', 'Nintendo 3DS': '3DS', 'Nintendo DS': 'DS', 'Nintendo DSi': 'DS', 'Game Boy Advance': 'GBA',
          'Game Boy Color': 'Game Boy', 'Game Boy': 'Game Boy', 'SNES': 'SNES', 'NES': 'NES', 'iOS': 'iOS', 'Android': 'Android', 'Dreamcast': 'Dreamcast', 'Genesis': 'Mega Drive'}
+CONSOLE = {'PS5', 'PS4', 'Xbox Series', 'Xbox One', 'Switch', 'Switch 2'}
 MODERN = {'PC', 'PS5', 'PS4', 'Xbox Series', 'Xbox One', 'Switch', 'Switch 2'}
 ORDER = list(dict.fromkeys(SHORT.values()))
 
@@ -118,7 +120,7 @@ def rawg_all():
         if len(L) > 3000: return L
     if not KEY: sys.exit('RAWG_API_KEY is missing')
     today = dt.date.today(); iso = lambda d: d.isoformat(); jobs = []
-    def add(pages, **q): jobs.extend(dict(q, page=p, page_size=40, ordering='-added', exclude_additions='true') for p in range(1, pages + 1))
+    def add(pages, **q): jobs.extend(dict(q, page=p, page_size=40, ordering='-added') for p in range(1, pages + 1))
     for y in range(2010, today.year + 1): add(12, dates=f'{y}-01-01,{y}-12-31')
     for y in range(1995, 2010): add(5, dates=f'{y}-01-01,{y}-12-31')
     add(6, dates='1975-01-01,1994-12-31')
@@ -141,7 +143,7 @@ ROMAN = 'o i ii iii iv v vi vii viii ix x xi xii xiii xiv xv xvi'.split()
 def core(n):
     n = unicodedata.normalize('NFKD', re.sub(r'\([^)]*\)', '', n.lower().replace('&', 'and')))
     n = re.sub(r'\b(ii|iii|iv|v|vi|vii|viii|ix|xi|xii|xiii|xiv|xv|xvi)\b', lambda m: str(ROMAN.index(m[1])), re.sub('[™®©\u0300-\u036f]', '', n))
-    n = re.sub(r"\b(remastered|remaster|(definitive|complete|special|enhanced|legacy|anniversary|ultimate|gold|deluxe|standard|digital|premium) edition|enhanced|game of the year.*|goty.*|director.?s cut|the final cut)\b", '', n)
+    n = re.sub(r"\b(remastered|remaster|(the )?(definitive|complete|special|enhanced|legacy|anniversary|ultimate|gold|deluxe|standard|digital|premium) edition|enhanced|game of the year.*|goty.*|director.?s cut|the final cut)\b", '', n)
     return re.sub(r'[^a-z0-9]', '', n) or n
 
 def year(t): return dt.datetime.fromtimestamp(t, dt.timezone.utc).year if t else 0
@@ -195,9 +197,9 @@ def rawg_row(g, extra, known):
         if k and k not in MUTE and len(tags) < 11: tags.setdefault(k, .75)
     low = {x.lower() for x in g['tags']}
     cut = lambda u: u.split('/media/')[-1]
-    r = dict(id=RAWG_ID + g['rid'], slug=g['slug'], name=tidy(g['name']), year=ryear(g), pct=max(30, min(99, round(50 + (g['rating'] - 2.5) * 20))) if g['rc'] >= 5 else 72, n=g['added'] * 35,
+    r = dict(id=RAWG_ID + g['rid'], slug=g['slug'], name=e.get('name') or tidy(g['name']), year=ryear(g), pct=max(30, min(99, round(50 + (g['rating'] - 2.5) * 20))) if g['rc'] >= 5 else 72, n=g['added'] * 35,
              mode=('s' if 'singleplayer' in low else '') + ('c' if low & {'co-op', 'cooperative', 'online co-op', 'local co-op'} else '') + ('p' if low & {'multiplayer', 'pvp', 'online pvp', 'online multiplayer'} else ''),
-             pf=g['pf'], tags=tags or {'Action-Adventure': .6}, cover=cut(g['img']), shots=[cut(s) for s in (g['shots'] or [g['img']])[:4]])
+             pf=e.get('pf') or g['pf'], tags=tags or {'Action-Adventure': .6}, cover=cut(g['img']), shots=[cut(s) for s in (g['shots'] or [g['img']])[:4]])
     if g['rc'] >= 5: r['rate'] = round(g['rating'], 1)
     if g['meta']: r['meta'] = g['meta']
     if e.get('he'): r['he'] = e['he']
@@ -240,14 +242,27 @@ def main():
     for r in R: by.setdefault(core(r['name']), []).append(r)
     used, rows, he = set(), [], json.load(open(os.path.join(ROOT, 'tools', 'he.json')))
     for g in S.values():
-        y, pf = year(g['first'] or g['date']), {'PC'}; first = y or 9999
+        y, pf = year(g['first'] or g['date']), {'PC'}; first = y or 9999; match = []
         for r in by.get(core(g['name']), []):
             ry = ryear(r)
-            if not y or not ry or ry >= y - 4 or (r['steam'] and len(by[core(g['name'])]) == 1): used.add(r['rid']); pf |= set(r['pf']); first = min(first, ry or first)
+            if not y or not ry or ry >= y - 4 or (r['steam'] and len(by[core(g['name'])]) == 1): used.add(r['rid']); match.append(r); pf |= set(r['pf']); first = min(first, ry or first)
+        if len(g['shots']) < 4:            # Steam hides the pictures of some violent games: take RAWG's, or Steam's when nothing in them is sexual
+            other = max((r['shots'] for r in match), key=len, default=[])
+            if len(other) >= 3: g['shots'] = g['shots'] + ['r:' + s.split('/media/')[-1] for s in other]
+            elif not {1, 3, 4} & set(g['cd']): g['shots'] = g['shots'] + g['mature']
+            if not g['shots']: continue
         row = steam_row(g, sorted(pf, key=ORDER.index))
         if first < row['year'] and first > 1970: row['year'] = first
         if str(g['id']) in he: row['he'] = he[str(g['id'])]
         rows.append(row)
+    def close(r):
+        a, y = core(r['name']), ryear(r)
+        return len(a) > 6 and any(abs(z - y) <= 1 and (k.startswith(a) or len(k) > 6 and a.startswith(k)) for k, z in picked)
+    picked = [(core(g['name']), year(g['first'])) for g in S.values() if g['n'] > 1500]
+    bases = {(core(g['name']), year(g['first'])) for g in S.values()} | {(core(r['name']), ryear(r)) for r in R if r['added'] > 40}
+    def addon(r):                          # "Ghost of Yotei: Echoes of ..." is an expansion of a recent game
+        head = re.split(r':| [-–—] ', r['name'])[0]
+        return head != r['name'] and any((core(head), ryear(r) - d) in bases for d in range(4)) or bool(re.search(r'\brtx\b', r['name'], re.I))
     steam_names = {}
     for g in A:
         if g['n'] >= 10: steam_names.setdefault(core(g['name']), []).append(year(g['first']))
@@ -260,9 +275,11 @@ def main():
         if r['rid'] in used or not r['img'] or not r['pf'] or BADNAME.search(r['name']) or adult(r): continue
         if not re.search('[A-Za-z]{2}|^\\d+$', r['name']) or extra.get(r['slug'], {}).get('skip'): continue
         if not curated:
-            if len(r['shots']) < (1 if r['added'] >= 300 else 3) or r['steam'] and not coming: skip(r, 'shots or steam'); continue
-            if r['added'] < (150 if not r['released'] else 6 if coming else 2 if recent else 25): continue
-            if (coming or recent) and not MODERN & set(r['pf']): continue
+            if len(r['shots']) < (1 if r['added'] >= 20 and coming or r['added'] >= 300 else 3): skip(r, 'shots'); continue
+            if (coming or recent) and addon(r): skip(r, 'addon'); continue
+            if r['steam'] and not coming and (r['added'] < 1500 or close(r)): skip(r, 'steam'); continue
+            if r['added'] < (40 if not r['released'] else 6 if coming else 25 if recent and not CONSOLE & set(r['pf']) else 2 if recent else 25): continue
+            if (coming or recent) and not MODERN & set(r['pf']) or not r['released'] and not {'PS5', 'Xbox Series', 'Switch', 'PC'} & set(r['pf']): continue
             if r['rc'] >= 10 and r['rating'] < 2.7: continue
             if any(abs(z - ryear(r)) <= 3 for z in steam_names.get(core(r['name']), [])) and r['added'] < 400: skip(r, 'weak on steam'); continue
         only.append(r)

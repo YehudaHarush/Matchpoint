@@ -1,1 +1,1447 @@
-{}
+{
+"grand-theft-aito-vi": {
+"tags": [
+"Open World",
+"Crime",
+"Third-Person Shooter",
+"Driving",
+"Sandbox",
+"Story Rich",
+"Funny"
+],
+"he": "Vice City חוזרת: עולם פתוח ענק, שני גיבורים והרבה בלגן.",
+"name": "Grand Theft Auto VI"
+},
+"wolverine-2022": {
+"tags": [
+"Superhero",
+"Hack and Slash",
+"Action-Adventure",
+"Story Rich",
+"Comic Book",
+"Violent",
+"Cinematic"
+],
+"he": "Wolverine מהיוצרים של Spider-Man, אכזרי ומהיר הרבה יותר."
+},
+"uncharted-4-a-thiefs-end": {
+"tags": [
+"Action-Adventure",
+"Story Rich",
+"Cinematic",
+"Third-Person Shooter",
+"Exploration",
+"Parkour"
+],
+"he": "ציד אוצרות קולנועי: טיפוס, יריות ורגעים שנראים כמו סרט."
+},
+"the-last-of-us-part-2": {
+"tags": [
+"Post-apocalyptic",
+"Story Rich",
+"Stealth",
+"Survival Horror",
+"Cinematic",
+"Emotional",
+"Zombies"
+],
+"he": "המשך כבד ומטלטל, עם התגנבות וקרבות מתוחים."
+},
+"the-last-of-us-remastered": {
+"tags": [
+"Post-apocalyptic",
+"Story Rich",
+"Stealth",
+"Survival Horror",
+"Cinematic",
+"Emotional",
+"Zombies"
+],
+"he": "הגרסה המקורית של המסע שהגדיר מחדש סיפור במשחקים."
+},
+"bloodborne": {
+"tags": [
+"Souls-like",
+"Gothic",
+"Dark Fantasy",
+"Action RPG",
+"Difficult",
+"Lovecraftian",
+"Horror"
+],
+"he": "ה-Souls המהיר והאפל ביותר: עיר גותית, חיות ובוסים בלתי נשכחים."
+},
+"demons-souls": {
+"tags": [
+"Souls-like",
+"Dark Fantasy",
+"Action RPG",
+"Difficult",
+"Medieval",
+"Atmospheric"
+],
+"he": "המשחק שהתחיל את ז'אנר ה-Souls-like."
+},
+"demons-souls-remake": {
+"tags": [
+"Souls-like",
+"Dark Fantasy",
+"Action RPG",
+"Difficult",
+"Medieval",
+"Atmospheric"
+],
+"he": "המשחק שהתחיל את ה-Souls-like, נבנה מחדש ל-PS5."
+},
+"the-legend-of-zelda-breath-of-the-wild": {
+"tags": [
+"Open World",
+"Exploration",
+"Action-Adventure",
+"Sandbox",
+"Puzzle",
+"Fantasy",
+"Physics"
+],
+"he": "עולם פתוח שבו רואים הר, מטפסים עליו, ומוצאים בדרך עוד עשרה דברים."
+},
+"the-legend-of-zelda-breath-of-the-wild-sequel": {
+"tags": [
+"Open World",
+"Exploration",
+"Action-Adventure",
+"Sandbox",
+"Building",
+"Fantasy",
+"Physics"
+],
+"he": "שמיים, אדמה ומעמקים, ויכולת לבנות כמעט כל מכונה שעולה בראש."
+},
+"the-legend-of-zelda-ocarina-of-time": {
+"tags": [
+"Action-Adventure",
+"Fantasy",
+"Puzzle",
+"Exploration",
+"Dungeon Crawler"
+],
+"he": "אחת ההרפתקאות החשובות אי פעם: מבוכים, חידות ומסע בזמן."
+},
+"the-legend-of-zelda-ocarina-of-time-2": {
+"tags": [
+"Action-Adventure",
+"Fantasy",
+"Puzzle",
+"Exploration",
+"Dungeon Crawler"
+],
+"he": "הקלאסיקה מ-1998 בגרסה חדשה."
+},
+"the-legend-of-zelda-a-link-to-the-past": {
+"tags": [
+"Action-Adventure",
+"Fantasy",
+"Puzzle",
+"Exploration",
+"Pixel Graphics",
+"Dungeon Crawler"
+],
+"he": "Zelda דו-ממדי במיטבו: שני עולמות ומבוכים חכמים."
+},
+"the-legend-of-zelda-majoras-mask": {
+"tags": [
+"Action-Adventure",
+"Fantasy",
+"Puzzle",
+"Atmospheric",
+"Time Manipulation",
+"Dungeon Crawler"
+],
+"he": "שלושה ימים, ירח שנופל ואווירה מוזרה במיוחד."
+},
+"the-legend-of-zelda-twilight-princess": {
+"tags": [
+"Action-Adventure",
+"Fantasy",
+"Puzzle",
+"Dungeon Crawler",
+"Exploration"
+],
+"he": "Zelda אפל ובוגר יותר, עם מבוכים מהטובים בסדרה."
+},
+"the-legend-of-zelda-the-wind-waker": {
+"tags": [
+"Action-Adventure",
+"Fantasy",
+"Puzzle",
+"Sailing",
+"Exploration",
+"Cartoony"
+],
+"he": "מפליגים בין איים בעולם מצויר ומקסים."
+},
+"the-legend-of-zelda-skyward-sword": {
+"tags": [
+"Action-Adventure",
+"Fantasy",
+"Puzzle",
+"Dungeon Crawler",
+"Exploration"
+],
+"he": "איפה שהכול התחיל, בין איים מרחפים."
+},
+"the-legend-of-zelda-links-awakening": {
+"tags": [
+"Action-Adventure",
+"Fantasy",
+"Puzzle",
+"Cute",
+"Exploration",
+"Dungeon Crawler"
+],
+"he": "אי קטן ומסתורי שנראה כמו דיורמה של צעצועים."
+},
+"super-mario-odyssey": {
+"tags": [
+"3D Platformer",
+"Platformer",
+"Exploration",
+"Colorful",
+"Collectathon",
+"Cute"
+],
+"he": "Mario וכובע אחד שמשתלט על כמעט הכול. שמחה טהורה."
+},
+"super-mario-bros-wonder": {
+"tags": [
+"2D Platformer",
+"Platformer",
+"Colorful",
+"Cute",
+"Local Co-Op"
+],
+"he": "Mario דו-ממדי שמפתיע ברעיון חדש בכל שלב."
+},
+"super-mario-galaxy": {
+"tags": [
+"3D Platformer",
+"Platformer",
+"Space",
+"Colorful",
+"Physics"
+],
+"he": "קפיצות בין כוכבי לכת קטנים, עם כוח משיכה משוגע."
+},
+"super-mario-galaxy-2": {
+"tags": [
+"3D Platformer",
+"Platformer",
+"Space",
+"Colorful",
+"Physics"
+],
+"he": "עוד יותר כוכבים, עוד יותר רעיונות."
+},
+"super-mario-64-1996": {
+"tags": [
+"3D Platformer",
+"Platformer",
+"Exploration",
+"Collectathon",
+"Retro"
+],
+"he": "המשחק שלימד את כולם איך זזים בתלת-ממד."
+},
+"super-mario-world": {
+"tags": [
+"2D Platformer",
+"Platformer",
+"Pixel Graphics",
+"Retro",
+"Colorful"
+],
+"he": "פלטפורמר קלאסי מושלם, מלא סודות."
+},
+"super-mario-maker-2": {
+"tags": [
+"2D Platformer",
+"Building",
+"Level Editor",
+"Creative",
+"Colorful"
+],
+"he": "בונים שלבים של Mario, ומשחקים בשלבים של כל העולם."
+},
+"super-mario-3d-world-bowsers-fury": {
+"tags": [
+"3D Platformer",
+"Platformer",
+"Local Co-Op",
+"Colorful",
+"Cute"
+],
+"he": "Mario לארבעה שחקנים, ועוד הרפתקה פתוחה עם Bowser ענק."
+},
+"mario-kart-8-deluxe": {
+"tags": [
+"Racing",
+"Arcade",
+"Local Multiplayer",
+"Party",
+"Combat Racing",
+"Colorful"
+],
+"he": "מרוצים, קליפות כחולות וחברויות שנהרסות."
+},
+"mario-kart-world": {
+"tags": [
+"Racing",
+"Arcade",
+"Open World",
+"Local Multiplayer",
+"Party",
+"Combat Racing",
+"Colorful"
+],
+"he": "Mario Kart בעולם פתוח שאפשר לנסוע בו חופשי.",
+"pf": [
+"Switch 2"
+]
+},
+"donkey-kong-bananza": {
+"tags": [
+"3D Platformer",
+"Platformer",
+"Destruction",
+"Exploration",
+"Colorful",
+"Collectathon"
+],
+"he": "Donkey Kong מפרק את כל העולם במכות.",
+"pf": [
+"Switch 2"
+]
+},
+"super-smash-bros-ultimate": {
+"tags": [
+"2D Fighter",
+"Fighting",
+"Party",
+"Local Multiplayer",
+"Competitive",
+"Platformer"
+],
+"he": "כל הדמויות של Nintendo ועוד חצי עולם, באותה זירה."
+},
+"animal-crossing-2019": {
+"tags": [
+"Life Sim",
+"Relaxing",
+"Cute",
+"Farming Sim",
+"Cozy",
+"Casual"
+],
+"he": "אי משלך, שכנים חמודים, ושום דבר דחוף."
+},
+"metroid-dread": {
+"tags": [
+"Metroidvania",
+"2D Platformer",
+"Sci-fi",
+"Difficult",
+"Exploration",
+"Stealth"
+],
+"he": "Metroidvania מהיר ומלוטש, עם רובוטים שצדים אותך."
+},
+"super-metroid": {
+"tags": [
+"Metroidvania",
+"2D Platformer",
+"Sci-fi",
+"Exploration",
+"Atmospheric",
+"Pixel Graphics"
+],
+"he": "אחד מהשניים שנתנו לז'אנר Metroidvania את שמו."
+},
+"metroid-prime": {
+"tags": [
+"First-Person",
+"Metroidvania",
+"Sci-fi",
+"Exploration",
+"Atmospheric",
+"Shooter"
+],
+"he": "חקירה בגוף ראשון על כוכב זר, בודד ומרתק."
+},
+"metroid-prime-4": {
+"tags": [
+"Metroidvania",
+"Sci-fi",
+"Exploration",
+"Atmospheric",
+"Shooter",
+"Action-Adventure"
+],
+"he": "Samus חוזרת לחקור כוכב לא מוכר בגוף ראשון."
+},
+"splatoon-3": {
+"tags": [
+"Third-Person Shooter",
+"Competitive",
+"Colorful",
+"Team-Based",
+"PvP"
+],
+"he": "מלחמות צבע בקבוצות, מהיר וצבעוני."
+},
+"splatoon-2": {
+"tags": [
+"Third-Person Shooter",
+"Competitive",
+"Colorful",
+"Team-Based",
+"PvP"
+],
+"he": "יורים צבע ולא כדורים, וצובעים את כל המפה."
+},
+"fire-emblem-three-houses": {
+"tags": [
+"Tactical RPG",
+"Turn-Based Tactics",
+"Anime",
+"Story Rich",
+"JRPG",
+"Strategy RPG"
+],
+"he": "מורה באקדמיה, תלמידים שנקשרים אליהם, וקרבות טקטיים."
+},
+"xenoblade-chronicles-3": {
+"tags": [
+"JRPG",
+"Open World",
+"Anime",
+"Story Rich",
+"Sci-fi",
+"Action RPG"
+],
+"he": "JRPG ענק ומרגש, עם עולם עצום ומערכת קרב עמוקה."
+},
+"xenoblade-chronicles-2": {
+"tags": [
+"JRPG",
+"Open World",
+"Anime",
+"Story Rich",
+"Fantasy",
+"Action RPG"
+],
+"he": "עולמות על גבם של יצורי ענק, ומסע ארוך."
+},
+"xenoblade-chronicles": {
+"tags": [
+"JRPG",
+"Open World",
+"Story Rich",
+"Fantasy",
+"Action RPG",
+"Exploration"
+],
+"he": "JRPG עצום שמתרחש על גופם של שני ענקים."
+},
+"bayonetta-2": {
+"tags": [
+"Hack and Slash",
+"Character Action Game",
+"Spectacle fighter",
+"Stylized",
+"Fast-Paced"
+],
+"he": "אקשן מסוגנן ומופרז, מהטובים שיש."
+},
+"bayonetta-3": {
+"tags": [
+"Hack and Slash",
+"Character Action Game",
+"Spectacle fighter",
+"Stylized",
+"Fast-Paced"
+],
+"he": "המכשפה חוזרת, עם מפלצות ענק תחת פיקוד."
+},
+"astral-chain": {
+"tags": [
+"Hack and Slash",
+"Character Action Game",
+"Cyberpunk",
+"Anime",
+"Detective"
+],
+"he": "שוטר עתידני ויצור קשור בשרשרת, נלחמים יחד."
+},
+"luigis-mansion-3": {
+"tags": [
+"Action-Adventure",
+"Puzzle",
+"Cute",
+"Local Co-Op",
+"Funny"
+],
+"he": "Luigi, שואב אבק ומלון מלא רוחות."
+},
+"pokemon-2019": {
+"tags": [
+"Creature Collector",
+"JRPG",
+"RPG",
+"Turn-Based Combat",
+"Cute"
+],
+"he": "תופסים, מאמנים ונלחמים, הפעם בהשראת בריטניה."
+},
+"pokemon-legends-arceus": {
+"tags": [
+"Creature Collector",
+"RPG",
+"Open World",
+"Exploration",
+"Cute"
+],
+"he": "Pokémon שמשחקים בשטח פתוח, עם התגנבות ותפיסה חופשית."
+},
+"pokemontm-lets-go-pikachu-eevee": {
+"tags": [
+"Creature Collector",
+"JRPG",
+"Turn-Based Combat",
+"Cute",
+"Casual"
+],
+"he": "הדור הראשון בגרסה חדשה ונגישה."
+},
+"pokemon-red": {
+"tags": [
+"Creature Collector",
+"JRPG",
+"Turn-Based Combat",
+"Pixel Graphics",
+"Retro"
+],
+"he": "מפה התחיל הכול: 151 יצורים והרפתקה אחת."
+},
+"pokemon-firered": {
+"tags": [
+"Creature Collector",
+"JRPG",
+"Turn-Based Combat",
+"Pixel Graphics",
+"Retro"
+],
+"he": "ה-remake האהוב של הדור הראשון."
+},
+"pokemon-ruby": {
+"tags": [
+"Creature Collector",
+"JRPG",
+"Turn-Based Combat",
+"Pixel Graphics",
+"Retro"
+],
+"he": "הדור השלישי: Hoenn, ים וגשם."
+},
+"kirby-and-the-forgotten-land": {
+"tags": [
+"3D Platformer",
+"Platformer",
+"Cute",
+"Colorful",
+"Local Co-Op"
+],
+"he": "Kirby בתלת-ממד: בולע הכול, כולל מכונית."
+},
+"donkey-kong-country-tropical-freeze": {
+"tags": [
+"2D Platformer",
+"Platformer",
+"Difficult",
+"Local Co-Op",
+"Colorful"
+],
+"he": "פלטפורמר קשוח ומדויק, עם פסקול נהדר."
+},
+"ringfit-adventure": {
+"tags": [
+"Sports",
+"RPG",
+"Casual",
+"Fitness",
+"Turn-Based Combat"
+],
+"he": "אימון אמיתי שמחופש ל-RPG."
+},
+"mario-rabbids-kingdom-battle": {
+"tags": [
+"Turn-Based Tactics",
+"Turn-Based Strategy",
+"Tactical RPG",
+"Funny",
+"Colorful"
+],
+"he": "XCOM, אבל עם Mario וארנבים משוגעים."
+},
+"god-of-war-iii-remastered": {
+"tags": [
+"Hack and Slash",
+"Mythology",
+"Action-Adventure",
+"Violent",
+"Spectacle fighter"
+],
+"he": "Kratos נגד כל האולימפוס. ענק ואכזרי."
+},
+"god-of-war-iii": {
+"tags": [
+"Hack and Slash",
+"Mythology",
+"Action-Adventure",
+"Violent",
+"Spectacle fighter"
+],
+"he": "Kratos נגד כל האולימפוס. ענק ואכזרי."
+},
+"god-of-war-ii": {
+"tags": [
+"Hack and Slash",
+"Mythology",
+"Action-Adventure",
+"Violent",
+"Puzzle"
+],
+"he": "אקשן מיתולוגי בשיא של PS2."
+},
+"god-of-war": {
+"tags": [
+"Hack and Slash",
+"Mythology",
+"Action-Adventure",
+"Violent",
+"Puzzle"
+],
+"he": "איפה שהזעם של Kratos התחיל."
+},
+"god-of-war-ascension": {
+"tags": [
+"Hack and Slash",
+"Mythology",
+"Action-Adventure",
+"Violent"
+],
+"he": "Kratos לפני הכול, עם קרבות גדולים."
+},
+"uncharted-2-among-thieves": {
+"tags": [
+"Action-Adventure",
+"Story Rich",
+"Cinematic",
+"Third-Person Shooter",
+"Exploration"
+],
+"he": "רכבת, הרים ואוצר. הפרק שהפך את הסדרה לענקית."
+},
+"uncharted-3-drakes-deception": {
+"tags": [
+"Action-Adventure",
+"Story Rich",
+"Cinematic",
+"Third-Person Shooter",
+"Exploration"
+],
+"he": "מדבר, מטוס בוער ועוד אוצר אחד."
+},
+"uncharted-drakes-fortune": {
+"tags": [
+"Action-Adventure",
+"Story Rich",
+"Cinematic",
+"Third-Person Shooter",
+"Exploration"
+],
+"he": "ההרפתקה הראשונה של Nathan Drake."
+},
+"uncharted-the-lost-legacy": {
+"tags": [
+"Action-Adventure",
+"Story Rich",
+"Cinematic",
+"Third-Person Shooter",
+"Exploration"
+],
+"he": "Chloe ו-Nadine בהודו, קצר ומהודק."
+},
+"ratchet-clank": {
+"tags": [
+"Platformer",
+"Third-Person Shooter",
+"Sci-fi",
+"Funny",
+"Colorful",
+"3D Platformer"
+],
+"he": "נשקים מטורפים, כוכבים צבעוניים ורובוט אחד עם שכל."
+},
+"infamous-second-son": {
+"tags": [
+"Open World",
+"Superhero",
+"Action-Adventure",
+"Third-Person Shooter",
+"Parkour"
+],
+"he": "כוחות של עשן וניאון, חופשי ברחבי Seattle."
+},
+"infamous-first-light": {
+"tags": [
+"Open World",
+"Superhero",
+"Action-Adventure",
+"Third-Person Shooter"
+],
+"he": "הרפתקה קצרה עם כוחות ניאון."
+},
+"infamous-2": {
+"tags": [
+"Open World",
+"Superhero",
+"Action-Adventure",
+"Third-Person Shooter"
+],
+"he": "חשמל בידיים ועיר שלמה להציל או להרוס."
+},
+"infamous": {
+"tags": [
+"Open World",
+"Superhero",
+"Action-Adventure",
+"Third-Person Shooter"
+],
+"he": "מקבלים כוחות חשמל, ובוחרים אם להיות גיבור."
+},
+"until-dawn": {
+"tags": [
+"Horror",
+"Choices Matter",
+"Story Rich",
+"Interactive Fiction",
+"Multiple Endings",
+"Cinematic"
+],
+"he": "סרט אימה שבו ההחלטות קובעות מי יישאר בחיים."
+},
+"persona-5": {
+"tags": [
+"JRPG",
+"Anime",
+"Turn-Based Combat",
+"Story Rich",
+"Stylish",
+"Life Sim"
+],
+"he": "תלמידים ביום, גנבי לבבות בלילה, וסטייל בלי סוף."
+},
+"shadow-of-the-colossus": {
+"tags": [
+"Atmospheric",
+"Action-Adventure",
+"Exploration",
+"Emotional",
+"Fantasy",
+"Puzzle"
+],
+"he": "שישה-עשר ענקים, חרב אחת ושקט."
+},
+"shadow-of-the-colossus-2018": {
+"tags": [
+"Atmospheric",
+"Action-Adventure",
+"Exploration",
+"Emotional",
+"Fantasy",
+"Puzzle"
+],
+"he": "שישה-עשר ענקים, חרב אחת ושקט, ב-remake מרהיב."
+},
+"the-last-guardian": {
+"tags": [
+"Atmospheric",
+"Action-Adventure",
+"Puzzle",
+"Emotional",
+"Fantasy"
+],
+"he": "ילד ויצור ענק לומדים לסמוך זה על זה."
+},
+"ico": {
+"tags": [
+"Atmospheric",
+"Puzzle",
+"Action-Adventure",
+"Emotional",
+"Fantasy"
+],
+"he": "יד ביד בטירה ענקית ושקטה."
+},
+"the-order-1886": {
+"tags": [
+"Third-Person Shooter",
+"Cinematic",
+"Steampunk",
+"Alternate History",
+"Story Rich"
+],
+"he": "לונדון ויקטוריאנית, אבירים ונשקים מוזרים."
+},
+"nioh": {
+"tags": [
+"Souls-like",
+"Action RPG",
+"Samurai",
+"Difficult",
+"Loot",
+"Hack and Slash"
+],
+"he": "Souls-like סמוראי עם loot ומערכת לחימה עמוקה."
+},
+"gran-turismo-7": {
+"tags": [
+"Racing",
+"Automobile Sim",
+"Driving",
+"Simulation",
+"Realistic"
+],
+"he": "מוזיאון חי של מכוניות, למי שאוהב לנהוג באמת."
+},
+"gran-turismo-sport": {
+"tags": [
+"Racing",
+"Automobile Sim",
+"Driving",
+"Simulation",
+"Competitive"
+],
+"he": "מרוצים ריאליסטיים עם דגש על אונליין."
+},
+"driveclub": {
+"tags": [
+"Racing",
+"Driving",
+"Automobile Sim",
+"Atmospheric"
+],
+"he": "כבישים יפהפיים ומזג אוויר מרהיב."
+},
+"astros-playroom": {
+"tags": [
+"3D Platformer",
+"Platformer",
+"Cute",
+"Colorful",
+"Collectathon"
+],
+"he": "פלטפורמר קטן וחינמי שמראה מה השלט של PS5 יודע."
+},
+"astro-bot": {
+"tags": [
+"3D Platformer",
+"Platformer",
+"Cute",
+"Colorful",
+"Collectathon"
+],
+"he": "פלטפורמר מבריק שמפוצץ ברעיונות ובמחוות ל-PlayStation."
+},
+"astro-bot-rescue-mission": {
+"tags": [
+"3D Platformer",
+"Platformer",
+"Cute",
+"VR",
+"Colorful"
+],
+"he": "פלטפורמר VR שממציא את עצמו בכל שלב."
+},
+"ghost-of-yotei": {
+"tags": [
+"Open World",
+"Samurai",
+"Action-Adventure",
+"Story Rich",
+"Exploration",
+"Atmospheric",
+"Stealth"
+],
+"he": "יפן של 1603, נקמה ונופים שעוצרים אותך באמצע."
+},
+"returnal": {
+"tags": [
+"Roguelike",
+"Third-Person Shooter",
+"Bullet Hell",
+"Sci-fi",
+"Difficult"
+],
+"he": "Roguelike עם תקציב AAA, על כוכב זר ומאיים."
+},
+"littlebigplanet": {
+"tags": [
+"Puzzle Platformer",
+"Creative",
+"Cute",
+"Local Co-Op",
+"Building"
+],
+"he": "בובת בד קטנה, ועולם שבונים לבד."
+},
+"littlebigplanet-2": {
+"tags": [
+"Puzzle Platformer",
+"Creative",
+"Cute",
+"Local Co-Op",
+"Building"
+],
+"he": "עוד יותר כלים לבנות כל משחק שרוצים."
+},
+"littlebigplanet-3": {
+"tags": [
+"Puzzle Platformer",
+"Creative",
+"Cute",
+"Local Co-Op",
+"Building"
+],
+"he": "שלבים יצירתיים וחברים חדשים."
+},
+"killzone-shadow-fall": {
+"tags": [
+"FPS",
+"Sci-fi",
+"Futuristic",
+"Shooter",
+"War"
+],
+"he": "FPS עתידני שליווה את ההשקה של PS4."
+},
+"crash-bandicoot": {
+"tags": [
+"3D Platformer",
+"Platformer",
+"Difficult",
+"Retro",
+"Colorful"
+],
+"he": "ריצה, ארגזים וקפיצות שדורשות דיוק."
+},
+"crash-bandicoot-2": {
+"tags": [
+"3D Platformer",
+"Platformer",
+"Difficult",
+"Retro",
+"Colorful"
+],
+"he": "Crash המקורי, משופר בכל דרך."
+},
+"crash-bandicoot-warped": {
+"tags": [
+"3D Platformer",
+"Platformer",
+"Difficult",
+"Retro",
+"Time Travel"
+],
+"he": "Crash קופץ בין תקופות."
+},
+"crash-team-racing-nitro-fueled": {
+"tags": [
+"Racing",
+"Arcade",
+"Local Multiplayer",
+"Party",
+"Combat Racing",
+"Colorful"
+],
+"he": "מרוצי קארטינג מהירים וקשים מהצפוי."
+},
+"spyro-the-dragon-2007": {
+"tags": [
+"3D Platformer",
+"Platformer",
+"Cute",
+"Retro",
+"Collectathon"
+],
+"he": "דרקון סגול קטן אוסף יהלומים."
+},
+"gears-of-war": {
+"tags": [
+"Third-Person Shooter",
+"Violent",
+"Co-op",
+"Sci-fi",
+"War"
+],
+"he": "יריות ממחסה, מסורים ומלחמה באויב שמתחת לאדמה."
+},
+"gears-of-war-2": {
+"tags": [
+"Third-Person Shooter",
+"Violent",
+"Co-op",
+"Sci-fi",
+"War"
+],
+"he": "גדול יותר ואכזרי יותר, ועם Horde mode."
+},
+"gears-of-war-3": {
+"tags": [
+"Third-Person Shooter",
+"Violent",
+"Co-op",
+"Sci-fi",
+"War"
+],
+"he": "סוף הטרילוגיה, הכי טוב ב-co-op."
+},
+"halo-3": {
+"tags": [
+"FPS",
+"Sci-fi",
+"Shooter",
+"Co-op",
+"Space",
+"PvP"
+],
+"he": "Master Chief מסיים את המלחמה."
+},
+"halo-4": {
+"tags": [
+"FPS",
+"Sci-fi",
+"Shooter",
+"Co-op",
+"Space",
+"PvP"
+],
+"he": "Master Chief מתעורר מול איום עתיק."
+},
+"halo-5-guardians": {
+"tags": [
+"FPS",
+"Sci-fi",
+"Shooter",
+"PvP",
+"Space"
+],
+"he": "multiplayer מהיר, וקמפיין בקבוצות."
+},
+"halo-3-odst": {
+"tags": [
+"FPS",
+"Sci-fi",
+"Atmospheric",
+"Shooter",
+"Story Rich"
+],
+"he": "לילה אחד בעיר כבושה, עם פסקול ג'אז."
+},
+"forza-horizon-3": {
+"tags": [
+"Racing",
+"Open World",
+"Driving",
+"Automobile Sim",
+"Colorful"
+],
+"he": "אוסטרליה, מאות מכוניות ופסטיבל בלי סוף."
+},
+"forza-horizon-2": {
+"tags": [
+"Racing",
+"Open World",
+"Driving",
+"Automobile Sim"
+],
+"he": "מרוצים חופשיים בדרום אירופה."
+},
+"fable-ii": {
+"tags": [
+"RPG",
+"Action RPG",
+"Fantasy",
+"Choices Matter",
+"Open World",
+"Funny"
+],
+"he": "אגדה בריטית עם הומור, כלב ובחירות מוסריות."
+},
+"fable-3": {
+"tags": [
+"RPG",
+"Action RPG",
+"Fantasy",
+"Choices Matter",
+"Funny"
+],
+"he": "ממהפכן למלך, עם כל ההבטחות שצריך לקיים."
+},
+"alan-wake-2": {
+"tags": [
+"Survival Horror",
+"Psychological Horror",
+"Story Rich",
+"Detective",
+"Atmospheric",
+"Cinematic"
+],
+"he": "אימה בלשית מוזרה ומבריקה, עם שני גיבורים."
+},
+"minecraft": {
+"tags": [
+"Sandbox",
+"Building",
+"Survival",
+"Crafting",
+"Open World",
+"Creative",
+"Exploration"
+],
+"he": "קוביות, מערות, ומה שבא לך לבנות."
+},
+"fornite-battle-royale": {
+"tags": [
+"Battle Royale",
+"Third-Person Shooter",
+"PvP",
+"Building",
+"Colorful",
+"Competitive"
+],
+"he": "מאה שחקנים, אי אחד, ובנייה תוך כדי יריות. חינמי."
+},
+"fortnite": {
+"tags": [
+"Third-Person Shooter",
+"Co-op",
+"Building",
+"Crafting",
+"Zombies",
+"Colorful"
+],
+"he": "מצב ה-co-op המקורי: בונים מבצר ומגינים עליו."
+},
+"genshin-impact": {
+"tags": [
+"Open World",
+"Anime",
+"Action RPG",
+"Exploration",
+"Gacha",
+"Colorful"
+],
+"he": "עולם פתוח ענק בסגנון anime, חינמי."
+},
+"honkai-star-rail": {
+"tags": [
+"JRPG",
+"Anime",
+"Turn-Based Combat",
+"Gacha",
+"Sci-fi",
+"Story Rich"
+],
+"he": "רכבת חלל, קרבות בתורות ואנימציה מרהיבה. חינמי."
+},
+"overwatch": {
+"tags": [
+"Hero Shooter",
+"FPS",
+"Team-Based",
+"PvP",
+"Competitive",
+"Colorful"
+],
+"he": "shooter קבוצתי עם גיבורים ויכולות."
+},
+"valorant": {
+"tags": [
+"FPS",
+"Hero Shooter",
+"Tactical",
+"Competitive",
+"PvP",
+"Team-Based"
+],
+"he": "חמישה נגד חמישה: דיוק של Counter-Strike ויכולות של גיבורים."
+},
+"league-of-legends": {
+"tags": [
+"MOBA",
+"Competitive",
+"PvP",
+"Strategy",
+"Team-Based",
+"Fantasy"
+],
+"he": "ה-MOBA הכי משוחק בעולם. קל להתחיל, קשה לעצור."
+},
+"roblox": {
+"tags": [
+"Sandbox",
+"Creative",
+"Casual",
+"Building",
+"Colorful"
+],
+"he": "מיליוני משחקים שהקהילה בונה."
+},
+"call-of-duty-warzone": {
+"tags": [
+"Battle Royale",
+"FPS",
+"PvP",
+"Shooter",
+"Competitive",
+"Military"
+],
+"he": "Battle Royale צבאי ומהיר, חינמי."
+},
+"hearthstone": {
+"tags": [
+"Card Game",
+"Card Battler",
+"Deckbuilding",
+"Strategy",
+"Fantasy",
+"PvP"
+],
+"he": "קלפים בעולם Warcraft, קל ללמוד וממכר."
+},
+"world-of-warcraft": {
+"tags": [
+"MMORPG",
+"Open World",
+"Fantasy",
+"RPG",
+"Co-op",
+"PvP"
+],
+"he": "ה-MMORPG שהגדיר את הז'אנר."
+},
+"starcraft-2": {
+"tags": [
+"RTS",
+"Strategy",
+"Sci-fi",
+"Competitive",
+"PvP",
+"Space"
+],
+"he": "RTS תחרותי ומדויק, עם קמפיינים מצוינים."
+},
+"starcraft": {
+"tags": [
+"RTS",
+"Strategy",
+"Sci-fi",
+"Competitive",
+"Space"
+],
+"he": "שלושה גזעים, איזון מושלם, קלאסיקה."
+},
+"warcraft-3-reign-of-chaos": {
+"tags": [
+"RTS",
+"Strategy",
+"Fantasy",
+"Story Rich",
+"Base Building"
+],
+"he": "RTS עם גיבורים וסיפור שממנו נולד WoW."
+},
+"diablo-2": {
+"tags": [
+"Action RPG",
+"Hack and Slash",
+"Loot",
+"Dark Fantasy",
+"Dungeon Crawler",
+"Isometric"
+],
+"he": "ה-ARPG שכולם עדיין משווים אליו."
+},
+"diablo-3": {
+"tags": [
+"Action RPG",
+"Hack and Slash",
+"Loot",
+"Dark Fantasy",
+"Dungeon Crawler",
+"Isometric"
+],
+"he": "ARPG מהיר ומספק, כיף במיוחד ב-co-op."
+},
+"metal-gear-solid-1": {
+"tags": [
+"Stealth",
+"Story Rich",
+"Cinematic",
+"Military",
+"Action-Adventure"
+],
+"he": "התגנבות, שיחות מוזרות ורגעים ששוברים את הקיר הרביעי."
+},
+"metal-gear-solid-3-snake-eater": {
+"tags": [
+"Stealth",
+"Story Rich",
+"Cinematic",
+"Military",
+"Survival"
+],
+"he": "ג'ונגל, המלחמה הקרה והסוף הכי חזק בסדרה."
+},
+"metal-gear-solid-4-guns-of-the-patriots": {
+"tags": [
+"Stealth",
+"Story Rich",
+"Cinematic",
+"Military",
+"Futuristic"
+],
+"he": "הפרידה של Solid Snake."
+},
+"silent-hill": {
+"tags": [
+"Psychological Horror",
+"Survival Horror",
+"Atmospheric",
+"Horror",
+"Retro"
+],
+"he": "ערפל, סירנות וילדה שנעלמה."
+},
+"castlevania-sotn": {
+"tags": [
+"Metroidvania",
+"2D Platformer",
+"Gothic",
+"Action RPG",
+"Vampires",
+"Pixel Graphics"
+],
+"he": "הטירה של Dracula, והמשחק שהגדיר את ה-Metroidvania."
+},
+"kingdom-hearts-iii": {
+"tags": [
+"Action RPG",
+"JRPG",
+"Hack and Slash",
+"Colorful",
+"Fantasy"
+],
+"he": "Disney ו-Final Fantasy בקרבות מופרזים וצבעוניים."
+},
+"animal-crossing-new-leaf": {
+"tags": [
+"Life Sim",
+"Relaxing",
+"Cute",
+"Cozy",
+"Casual"
+],
+"he": "ראש עיר של כפר חיות קטן ונעים."
+},
+"dreams": {
+"tags": [
+"Creative",
+"Sandbox",
+"Building",
+"Level Editor",
+"Casual"
+],
+"he": "לבנות כל דבר, ולשחק במה שאחרים בנו."
+},
+"concrete-genie": {
+"tags": [
+"Atmospheric",
+"Action-Adventure",
+"Emotional",
+"Creative",
+"Colorful"
+],
+"he": "מציירים יצורים על קירות, והם קמים לחיים."
+},
+"banjo-kazooie": {
+"tags": [
+"3D Platformer",
+"Platformer",
+"Collectathon",
+"Funny",
+"Retro"
+],
+"he": "דוב, ציפור והמון דברים לאסוף."
+},
+"tetris-effect": {
+"tags": [
+"Puzzle",
+"Rhythm",
+"Relaxing",
+"Atmospheric",
+"Arcade"
+],
+"he": "Tetris שהופך לחוויה של מוזיקה ואור."
+},
+"intergalactic-the-heretic-prophet": {
+"tags": [
+"Sci-fi",
+"Space",
+"Action-Adventure",
+"Story Rich",
+"Cinematic"
+],
+"he": "המשחק הבא של Naughty Dog, הפעם בחלל."
+},
+"13-sentinels-aegis-rim": {
+"tags": [
+"Visual Novel",
+"Sci-fi",
+"Mechs",
+"Story Rich",
+"Real Time Tactics",
+"Anime"
+],
+"he": "13 גיבורים, מסע בזמן ומכות של רובוטים. סיפור מבריק."
+},
+"halo-waypoint": {
+"skip": 1
+},
+"xbox-live-labs": {
+"skip": 1
+},
+"playonline-viewer": {
+"skip": 1
+},
+"tentacle-locker": {
+"skip": 1
+},
+"dissidia-final-fantasy-nt-open-beta-test": {
+"skip": 1
+},
+"the-playroom-vr": {
+"skip": 1
+}
+}

@@ -147,7 +147,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20C5.700 15.400 3.500 12.300 3.500 9 3.500 6.400 5.400 4.500 7.800 4.500c1.700 0 3.200.9 4.200 2.500 1-1.600 2.500-2.500 4.200-2.500 2.400 0 4.300 1.900 4.300 4.500 0 3.300-2.200 6.400-8.500 11z"/></svg>';
 const CROSS = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
-const EXTRA_FIRST = ["grand-theft-auto-vi", "the-last-of-us-part-2", "bloodborne", "the-legend-of-zelda-breath-of-the-wild", "astro-bot", "super-mario-odyssey", "minecraft", "fortnite-battle-royale"];
+const EXTRA_FIRST = ["grand-theft-aito-vi", "the-last-of-us-part-2", "bloodborne", "the-legend-of-zelda-breath-of-the-wild", "animal-crossing-2019", "super-mario-odyssey", "minecraft", "fornite-battle-royale"];
 const PLATS = [["pc", "PC"], ["ps", "PlayStation"], ["xb", "Xbox"], ["sw", "Nintendo Switch"], ["mob", "נייד"], ["old", "קונסולות ישנות"]];
 const FAMILY = { PC: "pc", PS5: "ps", PS4: "ps", "Xbox Series": "xb", "Xbox One": "xb", Switch: "sw", "Switch 2": "sw", iOS: "mob", Android: "mob" };
 const FIRST = [1245620,413150,3240220,730,1086940,1145360,367520,1174180,1091500,292030,105600,2379780,620,250900,3405690,2050650,252490,289070,427520,1426210,782330,1794680,945360,739630,2483190,489830,588650,1364780,1454400,1222670];
@@ -173,7 +173,7 @@ function decode(text) {
 
 /* ---------- pieces ---------- */
 const own = (g, f) => f.startsWith("steam/") ? STEAM + f : STEAM + "steam/apps/" + g.id + "/" + f;
-const shotUrl = (g, k, big) => { const f = g.shots[k] || g.shots[0]; return g.slug ? RAWG + (big ? "resize/1280/-/" : "crop/600/400/") + f : own(g, f).replace(/\.(jpg|png)$/, big ? ".1920x1080.$1" : ".600x338.$1"); };
+const shotUrl = (g, k, big) => { let f = g.shots[k] || g.shots[0]; const r = f.startsWith("r:"); if (r) f = f.slice(2); return g.slug || r ? RAWG + (big ? "resize/1280/-/" : "crop/600/400/") + f : own(g, f).replace(/\.(jpg|png)$/, big ? ".1920x1080.$1" : ".600x338.$1"); };
 const image = (src, lazy) => `<img src="${esc(src)}" alt="" decoding="async"${lazy ? ' loading="lazy"' : ""} draggable="false">`;
 const shot = (g, k = 0, cls = "", lazy = true) => `<span class="im shot ${cls}" role="img" aria-label="צילום מסך מתוך ${esc(g.name)}">${image(shotUrl(g, k, cls && innerWidth >= 860), lazy)}</span>`;
 // Steam covers carry the title; RAWG pictures do not, so the name is written on them.
