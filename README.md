@@ -16,6 +16,6 @@
 ## קבצים לעריכה ידנית
 
 - `tools/he.json`: תיאורים בעברית למשחקי Steam, לפי מספר המשחק ב-Steam.
-- `tools/extra.json`: תיאורים ותגיות למשחקי קונסולות, לפי ה-slug ב-RAWG.
+- `tools/extra.json`: תיאורים, תגיות ותיקונים למשחקי קונסולות, לפי ה-slug ב-RAWG (`skip` מסתיר משחק, `released` מתקן תאריך).
 
 הנתונים והתמונות מ-[Steam](https://store.steampowered.com/) ומ-[RAWG](https://rawg.io/), והזכויות שייכות ליוצרי המשחקים. פרויקט לא מסחרי.

@@ -386,7 +386,12 @@
 "Shooter",
 "Action-Adventure"
 ],
-"he": "Samus חוזרת לחקור כוכב לא מוכר בגוף ראשון."
+"he": "Samus חוזרת לחקור כוכב לא מוכר בגוף ראשון.",
+"released": "2025-12-04",
+"pf": [
+"Switch",
+"Switch 2"
+]
 },
 "splatoon-3": {
 "tags": [
@@ -1442,6 +1447,9 @@
 "skip": 1
 },
 "the-playroom-vr": {
+"skip": 1
+},
+"prince-of-persia-the-sands-of-time-remake": {
 "skip": 1
 }
 }

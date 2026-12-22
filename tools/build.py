@@ -268,21 +268,21 @@ def main():
     for g in A:
         if g['n'] >= 10: steam_names.setdefault(core(g['name']), []).append(year(g['first']))
     extra = json.load(open(os.path.join(ROOT, 'tools', 'extra.json'))); known = {t.lower(): t for t in TAG.values()}; known.update({t: t for t in TAG.values()})
-    today, only, dropped = dt.date.today().isoformat(), [], []
-    skip = lambda r, why: dropped.append(dict(slug=r['slug'], name=r['name'], why=why, added=r['added'], shots=len(r['shots']), steam=r['steam'], pf=r['pf'], released=r['released']))
+    today, only = dt.date.today().isoformat(), []
     for r in sorted(R, key=lambda r: -r['added']):
+        if extra.get(r['slug'], {}).get('released'): r['released'] = extra[r['slug']]['released']
         coming, recent = not r['released'] or r['released'] > today, bool(r['released']) and r['released'] >= day(FRESH)
         curated = r['slug'] in extra
         if r['rid'] in used or not r['img'] or not r['pf'] or BADNAME.search(r['name']) or adult(r): continue
         if not re.search('[A-Za-z]{2}|^\\d+$', r['name']) or extra.get(r['slug'], {}).get('skip'): continue
         if not curated:
-            if len(r['shots']) < (1 if r['added'] >= 20 and coming or r['added'] >= 300 else 3): skip(r, 'shots'); continue
-            if (coming or recent) and addon(r): skip(r, 'addon'); continue
-            if r['steam'] and not coming and (r['added'] < 1500 or close(r)): skip(r, 'steam'); continue
+            if len(r['shots']) < (1 if r['added'] >= 20 and coming or r['added'] >= 300 else 3): continue
+            if (coming or recent) and addon(r): continue
+            if r['steam'] and not coming and (r['added'] < 1500 or close(r)): continue
             if r['added'] < (40 if not r['released'] else 6 if coming else 25 if recent and not CONSOLE & set(r['pf']) else 2 if recent else 25): continue
             if (coming or recent) and not MODERN & set(r['pf']) or not r['released'] and not {'PS5', 'Xbox Series', 'Switch', 'PC'} & set(r['pf']): continue
             if r['rc'] >= 10 and r['rating'] < 2.7: continue
-            if any(abs(z - ryear(r)) <= 3 for z in steam_names.get(core(r['name']), [])) and r['added'] < 400: skip(r, 'weak on steam'); continue
+            if any(abs(z - ryear(r)) <= 3 for z in steam_names.get(core(r['name']), [])) and r['added'] < 400: continue
         only.append(r)
     only = uniq(only, key=lambda r: (core(r['name']), ryear(r)))
     coming = [r for r in only if not r['released'] or r['released'] > today][:120]; past = [r for r in only if r['released'] and r['released'] <= today][:RAWG_MAX]
@@ -296,8 +296,6 @@ def main():
     report.update(built=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'), games=len(rows), steam_games=len(S), rawg_only=len(past), new=sum('date' in r and 'soon' not in r for r in rows), soon=sum('soon' in r for r in rows), news=len(news), platforms=count)
     if len(rows) < 6000 or report['new'] < 100: sys.exit(f'Too few games, keeping the previous version online: {report}')
     dump('games.json', rows); dump('news.json', news); json.dump(report, open(os.path.join(OUT, 'meta.json'), 'w'), indent=1)
-    top = [dict(slug=r['slug'], name=r['name'], pf=r['pf'], year=ryear(r), added=r['added'], genres=r['genres'], tags=r['tags'][:8]) for r in past[:900] + coming[:90]]
-    json.dump(dict(top=top, dropped=dropped[:150]), open(os.path.join(OUT, 'rawg-top.json'), 'w'), ensure_ascii=False)
     print(json.dumps(report, indent=1)); print('done', round(time.time() - T0), 's')
 
 
