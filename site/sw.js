@@ -1,5 +1,5 @@
 // Page files: network first, saved copy when offline. Data files carry ?v=<build>, so a saved copy never goes stale.
-const SHELL = "shell-1", DATA = "data-1", FILES = ["./", "engine.js", "manifest.webmanifest", "icon-192.png"];
+const SHELL = "shell-2", DATA = "data-2", FILES = ["./", "style.css", "words.js", "engine.js", "app.js", "manifest.webmanifest", "icon-192.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil((async () => { for (const k of await caches.keys()) if (k !== SHELL && k !== DATA) await caches.delete(k); await self.clients.claim(); })()); });
 self.addEventListener("fetch", e => {

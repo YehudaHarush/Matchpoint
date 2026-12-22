@@ -1,5 +1,6 @@
+if (typeof WORDS === "undefined" && typeof require !== "undefined") globalThis.WORDS = require("./words.js");
 // Recommendation engine: compares games by their tags.
-// picks is {gameId: value}: 1 = liked (or waiting for it), -1 = not for me, 0 = skipped.
+// picks is {gameId: value}: 2 = want to play, 1 = played and loved, 3 = played, fine, -2 = played, not for me, -1 = not interested, 0 = later.
 const Engine = {
   games: [], by: {},
 
@@ -25,7 +26,6 @@ const Engine = {
   dot(i, d) { let s = 0; for (let j = this.off[i], e = this.off[i + 1]; j < e; j++) s += this.W[j] * d[this.T[j]]; return s; },
   sim(a, b) { return this.dot(a.i, this.dense(b)); },
   similar(g, n, keep) { const d = this.dense(g); return this.games.filter(x => x !== g && !x.soon && keep(x)).map(x => [x, this.dot(x.i, d) + .02 * Math.log10((x.n || 0) + 10)]).sort((a, b) => b[1] - a[1]).slice(0, n).map(x => x[0]); },
-  lists(picks) { const of = v => this.games.filter(g => picks[g.id] === v); return { likes: of(1), nopes: of(-1), skips: of(0) }; },
 
   /* ----- what is known so far, updated one pick at a time ----- */
   reset() {
@@ -36,11 +36,12 @@ const Engine = {
   sync(picks) {
     const st = this.st;
     for (const id in st.p) if (picks[id] !== st.p[id]) { this.reset(); return this.sync(picks); }
-    for (const id in picks) if (!(id in st.p)) { this.add(this.by[id], picks[id]); st.p[id] = picks[id]; this.out = null; }
+    for (const id in picks) if (!(id in st.p) && this.by[id]) { this.add(this.by[id], picks[id]); st.p[id] = picks[id]; this.out = null; }
   },
   add(g, v) {
-    if (!v) return;
-    const st = this.st, d = this.dense(g), a = v > 0 ? st.la : st.na, b = v > 0 ? st.lb : st.nb, total = v > 0 ? st.sum : st.no;
+    if (!v || v === 3) return;
+    // A game you finished and loved says more than one you only want to try.
+    const st = this.st, k = v === 1 || v === -2 ? 1 : .8, d = this.dense(g).map(x => x * k), a = v > 0 ? st.la : st.na, b = v > 0 ? st.lb : st.nb, total = v > 0 ? st.sum : st.no;
     for (let i = 0; i < this.games.length; i++) {
       if (i === g.i) continue;
       const s = this.dot(i, d);
@@ -106,7 +107,7 @@ const Engine = {
     };
     this.pop ??= [...this.games].sort((a, b) => (b.n || 0) - (a.n || 0));
     const hits = () => take(first(this.pop, 60), "hit");
-    const likes = Object.values(picks).filter(v => v === 1).length;
+    const likes = Object.values(picks).filter(v => v === 1 || v === 2).length;
     if (likes < 3) return hits();
     const r = rnd(), ranked = this.rank(picks);
     if (r < .62) return take(first(ranked, 45), "match") || hits();
@@ -114,6 +115,46 @@ const Engine = {
     if (r < .9) return hits() || take(first(ranked, 20), "match");
     const from = Math.floor(ranked.length * (.08 + rnd() * .3));
     return take(first(ranked.slice(from), 40), "wild") || take(first(ranked, 20), "match");
+  },
+
+  // "Like X, but ...": the closest game you know, and the clearest ways this one differs from it.
+  explain(g, picks, known = [], words = WORDS) {
+    this.rank(picks);
+    const st = this.st, a = st.ga[g.i] >= 0 && st.la[g.i] > .3 ? this.games[st.ga[g.i]] : null;
+    let base = a;
+    if (!base) { const d = this.dense(g); let bs = .45; for (const x of known) if (x !== g) { const s = this.dot(x.i, d); if (s > bs) { bs = s; base = x; } } }
+    if (!base) return null;
+    const groups = new Set(Object.keys(base.tags).filter(t => base.tags[t] > .3 && words[t]).map(t => words[t][2]));
+    const loose = new Set(["place", "enemy", "look", "mood"]), used = new Set(), out = [];
+    const cand = Object.keys(g.tags).filter(t => words[t]?.[1] && !(base.tags[t] > .2)).map(t => { let w = 0; for (let j = this.off[g.i]; j < this.off[g.i + 1]; j++) if (this.names[this.T[j]] === t) w = this.W[j]; return [t, w * (loose.has(words[t][2]) ? .85 : 1)]; }).sort((x, y) => y[1] - x[1]);
+    for (const [t, w] of cand) { const [, phrase, group] = words[t]; if (w < .12 || used.has(group) || !loose.has(group) && groups.has(group)) continue; used.add(group); out.push(phrase); if (out.length === 2) break; }
+    // "Hades II" and "Hollow Knight: Silksong" are simply the same series.
+    const root = n => n.toLowerCase().split(/:| - /)[0].replace(/[™®]/g, "").replace(/\s+([ivx]+|\d+)$/, "").trim();
+    return { base, mine: !!a, diff: out, series: root(base.name).length > 3 && root(base.name) === root(g.name) };
+  },
+  // Up to n things you actually do in the game.
+  verbs(g, n = 3, words = WORDS) {
+    const used = new Set(), out = [];
+    for (const [t, k] of Object.entries(g.tags).sort((a, b) => b[1] - a[1])) { const w = words[t]; if (!w || !w[0] || used.has(w[2]) || k < (out.length > 1 ? .5 : out.length ? .35 : 0)) continue; used.add(w[2]); out.push(w[0]); if (out.length === n) break; }
+    return out;
+  },
+
+  // Five cards for one day, each with its own job.
+  five(picks, keep, daysOut, rnd = Math.random) {
+    const free = g => !(g.id in picks) && !g.soon && keep(g), ranked = this.rank(picks), taste = ranked.length > 0, year = new Date().getFullYear(), taken = [];
+    this.pop ??= [...this.games].sort((a, b) => (b.n || 0) - (a.n || 0));
+    const order = taste ? ranked : this.pop;
+    const deal = (role, test, top) => {
+      const pool = []; for (const g of order) { if (free(g) && test(g) && !taken.some(c => c.g === g || this.sim(c.g, g) > .8)) pool.push(g); if (pool.length >= top) break; }
+      if (pool.length) taken.push({ g: pool[Math.floor(rnd() ** 1.5 * pool.length)], role });
+    };
+    deal(taste ? "match" : "hit", g => !g.date && g.pct >= 80 && (g.n || 0) > 1500, 14);
+    deal("new", g => g.date && daysOut(g) <= 45 && g.pct >= 70, 8);
+    deal("gem", g => !g.date && g.pct >= 90 && g.n < 9000 && g.n > 250, 14);
+    deal("classic", g => g.year <= year - 8 && g.pct >= 85 && g.n > 12000, 16);
+    if (taste) { const far = ranked.slice(Math.floor(ranked.length * .12), Math.floor(ranked.length * .6)).filter(g => free(g) && g.pct >= 90 && g.n > 6000 && !g.date); if (far.length) taken.push({ g: far[Math.floor(rnd() * far.length)], role: "joker" }); }
+    for (let i = 0; taken.length < 5 && i < 9; i++) deal(taken.some(c => c.role === "joker") ? "match" : "joker", () => true, 40);
+    return taken.slice(0, 5);
   },
 };
 if (typeof module !== "undefined") module.exports = Engine;

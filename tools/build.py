@@ -3,7 +3,7 @@
 
 Steam gives PC games with community tags, reviews and screenshots.
 RAWG adds the platforms of each game and the games that are not on Steam (PlayStation, Xbox, Nintendo...).
-Output: site/data/games.json, news.json, meta.json.   Needs RAWG_API_KEY in the environment.
+Output: site/data/games.json, news.json, meta.json, and x/0..63.json (more pictures and clips, loaded when a card is shown).   Needs RAWG_API_KEY in the environment.
 Only the Python standard library is used.
 """
 import concurrent.futures as cf, datetime as dt, json, math, os, re, sys, threading, time, unicodedata, urllib.error, urllib.parse, urllib.request
@@ -221,6 +221,28 @@ def steam_news(ids):
                 return dict(id=a, title=n['title'].strip()[:110], date=day(n['date']), gid=str(n['gid']))
     with cf.ThreadPoolExecutor(14) as ex: return sorted([x for x in ex.map(one, ids) if x], key=lambda x: x['date'], reverse=True)
 
+CINEMATIC = re.compile(r'teaser|cinematic|animated|announce|accolade|story|live.?action|reveal|music|soundtrack|review|dev(eloper)? diary|launch', re.I)
+
+def steam_extra(ids):
+    """Clips (6-8 silent seconds that Steam cuts from each trailer) and today's price in shekels."""
+    def part(L):
+        body = {"ids": [{"appid": a} for a in L], "context": {"language": "english", "country_code": "IL"}, "data_request": {"include_trailers": True}}
+        return fetch('https://api.steampowered.com/IStoreBrowseService/GetItems/v1?input_json=' + urllib.parse.quote(json.dumps(body))).get('response', {}).get('store_items', [])
+    out = {}
+    with cf.ThreadPoolExecutor(6) as ex: res = [x for L in ex.map(part, [ids[i:i + 50] for i in range(0, len(ids), 50)]) for x in L]
+    for x in res:
+        T = x.get('trailers', {}); T = [t for t in T.get('highlights', []) + T.get('other_trailers', []) if t.get('all_ages', True) or x['appid'] in KEEP]
+        rank = lambda t: 0 if re.search(r'game ?play|in-?game', t.get('trailer_name', ''), re.I) else 1 if t.get('trailer_category') == 1 else 3 if CINEMATIC.search(t.get('trailer_name', '')) else 2
+        clips = [m['filename'].removesuffix('/microtrailer.mp4') for t in sorted(T, key=rank) for m in t.get('microtrailer', []) if m['filename'].endswith('/microtrailer.mp4')]
+        e = dict(clips=clips[:2]); b = x.get('best_purchase_option') or {}
+        if b.get('final_price_in_cents') and '\u20aa' in b.get('formatted_final_price', ''):
+            e['pr'] = round(int(b['final_price_in_cents']) / 100, 2)
+            if b.get('discount_pct'):
+                e['off'] = b['discount_pct']; end = [d.get('discount_end_date') for d in b.get('active_discounts', []) if d.get('discount_end_date')]
+                if end: e['till'] = day(min(end))
+        out[x['appid']] = e
+    return out
+
 def dump(name, rows): open(os.path.join(OUT, name), 'w').write('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in rows) + '\n]\n')
 
 
@@ -288,6 +310,17 @@ def main():
     coming = [r for r in only if not r['released'] or r['released'] > today][:120]; past = [r for r in only if r['released'] and r['released'] <= today][:RAWG_MAX]
     rows += [rawg_row(r, extra, known) for r in past + coming]
     print('rawg only', len(past), 'coming', len(coming), round(time.time() - T0), 's')
+
+    ex, shards = steam_extra(list(S)), [{} for _ in range(64)]
+    for r in rows:
+        e = ex.get(r['id'], {}); more = {'s': r['shots'][1:]}
+        if e.get('clips'): more['c'] = e['clips']; r['clip'] = 1
+        for k in ('pr', 'off', 'till'):
+            if k in e and not r.get('free'): r[k] = e[k]
+        shards[r['id'] % 64][r['id']] = more; r['shots'] = r['shots'][:1]
+    os.makedirs(os.path.join(OUT, 'x'), exist_ok=True)
+    for i, sh in enumerate(shards): json.dump(sh, open(os.path.join(OUT, 'x', f'{i}.json'), 'w'), separators=(',', ':'))
+    report.update(clips=sum('clip' in r for r in rows), priced=sum('pr' in r for r in rows), on_sale=sum('off' in r for r in rows)); print('clips and prices', report['clips'], report['priced'], report['on_sale'], round(time.time() - T0), 's')
 
     news = steam_news([g['id'] for g in big[:2500] + new])
     count = {}

@@ -3,448 +3,58 @@
 <head>
 <meta charset="utf-8">
 <title>מאצ׳פוינט</title>
-<meta name="description" content="מאצ׳פוינט: מחליקים בין אלפי משחקים ל-PC, PlayStation, Xbox ו-Switch, ומקבלים המלצות ועדכון יומי לפי הטעם שלך.">
+<meta name="description" content="מאצ׳פוינט: חמישה משחקים חדשים בשבילך כל יום, עם קליפים, הסבר מה עושים בכל משחק, מחירים ומבצעים. ל-PC, PlayStation, Xbox ו-Switch.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="מאצ׳פוינט"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#121212" media="(prefers-color-scheme:dark)">
-<link rel="preconnect" href="https://shared.akamai.steamstatic.com"><link rel="preconnect" href="https://media.rawg.io">
+<meta property="og:title" content="מאצ׳פוינט"><meta property="og:description" content="חמישה משחקים בשבילך, כל יום."><meta property="og:image" content="https://yehudaharush.github.io/Matchpoint/icon-512.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://shared.akamai.steamstatic.com"><link rel="preconnect" href="https://video.akamai.steamstatic.com"><link rel="preconnect" href="https://media.rawg.io">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@400;500;700&display=swap">
-<style>
-/* A game magazine: plain page, tall masthead type, one red, yellow only for match stickers. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#141414,#f5f4f2);--soft:light-dark(#5b5a58,#b3b1ad);--fill:light-dark(#f2f1ef,#212120);--line:light-dark(#dcdad6,#393836);
---red:light-dark(#dc2318,#ff5a4c);--redfill:#dc2318;--stick:#ffde0a;--gut:16px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,Arial,sans-serif;overflow:hidden;display:grid;grid-template:"head" auto "main" minmax(0,1fr) "nav" auto/minmax(0,1fr);
-padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
-h1,h2,h3,p{margin:0}h1,h2,h3,.tall{font-family:Karantina,Rubik,Arial,sans-serif;font-weight:700;line-height:.95}
-h2{font-size:52px}h3{font-size:36px}
-button,input{font:500 16px/1.3 Rubik,Arial,sans-serif;color:inherit;border:0;background:none;padding:0;margin:0}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}[hidden]{display:none!important}
-svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.solid{fill:currentColor;stroke:none}
-.im{display:block;position:relative;background:var(--fill);overflow:hidden}.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}.shot{aspect-ratio:600/338}.cov{aspect-ratio:2/3}
-.cov em{position:absolute;inset:auto 0 0;padding:34px 8px 9px;background:linear-gradient(#0000,#000d);color:#fff;font:700 21px/1 Karantina,Rubik,Arial;text-align:center;direction:ltr;overflow-wrap:anywhere}.nw .cov em{display:none}
-.stick{background:var(--stick);color:#141414;font:700 24px/1 Karantina,Rubik,Arial;padding:4px 8px 3px;border-radius:4px;display:inline-block;white-space:nowrap}
-.soft{color:var(--soft);font-size:15px}.soft a,.facts a{color:inherit}.pfs{font-size:14px;font-weight:500;color:var(--soft)}.pfs b{font-weight:500;border:1.5px solid var(--line);border-radius:6px;padding:0 6px;margin-inline-end:5px;display:inline-block}
-.btn{min-height:52px;border-radius:12px;background:var(--fill);display:flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:17px;padding:0 18px;text-decoration:none;color:inherit}
-.btn.like{background:var(--redfill);color:#fff}
-.chip{min-height:44px;padding:0 15px;border-radius:10px;background:var(--fill);white-space:nowrap;flex:none}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut)}
-.heart{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;flex:none}.heart[aria-pressed=true]{color:var(--red)}.heart[aria-pressed=true] svg{fill:currentColor}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header><h1>מאצ׳פוינט</h1><div id="pips" hidden></div>
+  <button id="view" hidden></button>
+  <button id="filter" hidden><svg viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span id="fname">הכול</span></button>
+  <button id="find-open" aria-label="חיפוש משחק"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M20 20l-4.200-4.200"/></svg></button></header>
 
-<style>
-header{grid-area:head;display:flex;align-items:center;gap:6px;padding:6px var(--gut) 4px;min-height:54px}
-header h1{font-size:38px;color:var(--red);margin-inline-end:auto;padding-top:3px}
-header button{height:44px;display:flex;align-items:center;gap:6px;border-radius:10px;padding:0 10px}#filter{background:var(--fill);padding:0 13px}
-</style>
-<header><h1>מאצ׳פוינט</h1><button id="filter"><svg viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span id="fname">הכול</span></button><button id="find-open" aria-label="חיפוש משחק"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M20 20l-4.200-4.200"/></svg></button></header>
-
-<style>
-main{grid-area:main;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-#swipe{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;padding:4px 12px 8px;overflow:hidden}
-#deck{position:relative;width:100%;max-width:460px;margin:auto;height:100%;max-height:720px}
-.card{position:absolute;inset:0;background:var(--bg);border:1.5px solid var(--line);border-radius:16px;overflow:hidden auto;scrollbar-width:none;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .3s cubic-bezier(.2,.8,.3,1);display:flex;flex-direction:column}
-.card.drag{transition:none}.card.out{transition:transform .28s ease-in;pointer-events:none}.card[data-i="1"],.card[data-i="2"],.card[data-i="3"]{pointer-events:none}.card[data-i="2"],.card[data-i="3"]{visibility:hidden}
-.gal{position:relative;display:grid;gap:4px;flex:none}.gal .hero{width:100%;cursor:pointer}.gal>div{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-inline:4px}
-.gal button{border-radius:5px;overflow:hidden;opacity:.62}.gal button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 2.500px var(--red)}
-.txt{padding:12px 16px 16px;display:grid;gap:7px;margin-block:auto}.txt h2{font-size:clamp(38px,11vw,50px);overflow-wrap:anywhere}
-.txt h2.long{font-size:clamp(30px,8.5vw,42px)}
-.txt .why{display:flex;align-items:center;gap:9px;font-weight:500;font-size:15px}
-.txt .facts{font-weight:500;color:var(--soft);font-size:15.500px}.txt .about{font-size:17px;line-height:1.45}
-.verdict{position:absolute;inset:0;display:grid;place-items:center;opacity:0;pointer-events:none;z-index:2}.verdict span{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;color:#fff}
-.verdict svg{width:58px;height:58px;stroke-width:3}.verdict.y span{background:var(--redfill)}.verdict.n span{background:#141414;box-shadow:0 0 0 3px #fff}
-.acts{direction:ltr;display:grid;grid-template-columns:46px minmax(0,1fr) minmax(0,1fr) 46px;gap:7px;width:100%;max-width:460px;margin:auto}
-.acts button{height:58px;border-radius:14px;background:var(--fill);display:flex;align-items:center;justify-content:center;gap:7px;font-weight:700;font-size:17px;white-space:nowrap;direction:rtl;transition:transform .12s}
-.acts button:active{transform:scale(.96)}.acts .yes{background:var(--redfill);color:#fff}.acts button:disabled{opacity:.4;cursor:default}
-.empty{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:20px}
-#first{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:10px;padding:4px var(--gut) 8px;max-width:760px;margin:auto}
-#first .g{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));grid-auto-rows:max-content;gap:8px;align-content:start}
-#first .g button{border-radius:8px;overflow:hidden;position:relative;aspect-ratio:2/3}#first .g button[aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--redfill)}#first .g button[aria-pressed=true] .im{opacity:.55}
-#first .g svg{position:absolute;inset:0;margin:auto;width:46px;height:46px;color:var(--red);opacity:0}#first .g button[aria-pressed=true] svg{opacity:1}
-#first .row2{display:grid;grid-template-columns:1fr 2fr;gap:8px}
-@media(max-height:660px){.card .tags{display:none}.txt{padding:7px 14px 10px;gap:4px}.txt h2{font-size:38px}.txt .about{font-size:16px;line-height:1.35}}
-@media(min-width:860px){#deck,.acts{max-width:1080px}.acts{max-width:560px}#deck{max-height:492px}.card{display:grid;grid-template-columns:minmax(0,1.550fr) minmax(0,1fr);align-items:center}.card .gal{align-self:start}.txt h2{font-size:56px}}
-</style>
 <main>
-<section id="swipe" aria-label="לגלות משחקים">
-  <div id="deck"><div class="empty"><h3>טוען משחקים…</h3></div></div>
+<section id="first" hidden aria-label="בחירה ראשונה"></section>
+<section id="today" aria-label="היום"><div class="page"><div class="empty"><h3>טוען משחקים…</h3></div></div></section>
+<section id="play" hidden aria-label="קלפים">
+  <div id="deck"></div>
   <div class="acts">
-    <button id="undo" aria-label="ביטול הבחירה האחרונה"><svg viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h9.500a5.500 5.500 0 0 1 0 11H9"/></svg></button>
-    <button id="no"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>לא בשבילי</button>
-    <button id="yes" class="yes"><svg class="solid" viewBox="0 0 24 24"><path d="M12 20.500C5.500 15.600 3 12.400 3 8.900 3 6.200 5.100 4 7.700 4c1.700 0 3.300.9 4.300 2.400C13 4.900 14.600 4 16.300 4 18.900 4 21 6.200 21 8.900c0 3.500-2.500 6.700-9 11.600z"/></svg>אהבתי</button>
-    <button id="skip" aria-label="דילוג"><svg viewBox="0 0 24 24"><path d="M6 5l8 7-8 7zM18 5v14"/></svg></button>
+    <div class="main" id="ask">
+      <button id="no"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>לא מעניין</button>
+      <button id="played"><svg viewBox="0 0 24 24"><path d="M8 7.500h8a5 5 0 0 1 5 5c0 3.500-1 5-2.600 5-1.800 0-2.400-2.500-4.400-2.500h-4c-2 0-2.600 2.500-4.400 2.500C4 17.500 3 16 3 12.500a5 5 0 0 1 5-5zM8 10.500v3M6.500 12h3M15.500 11h.01M17.500 13h.01"/></svg>שיחקתי</button>
+      <button id="want" class="go"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg>רוצה לשחק</button>
+    </div>
+    <div class="how" id="how" hidden><p>איך היה?</p><button data-how="1" class="l">אהבתי</button><button data-how="3">סביר</button><button data-how="-2">לא בשבילי</button></div>
+    <div class="side"><button id="undo"><svg viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h9.500a5.500 5.500 0 0 1 0 11H9"/></svg>חזרה</button><button id="later">עוד לא יודע, הלאה<svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></button></div>
   </div>
 </section>
-<section id="first" hidden aria-label="בחירה ראשונה"></section>
-
-<style>
-.page{max-width:1080px;margin:auto;padding:4px var(--gut) 36px;display:grid;gap:26px}.page>section{display:grid;gap:12px}
-.mast{border-bottom:5px solid var(--red);padding-bottom:10px;display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}.mast h2{font-size:clamp(56px,17vw,92px);line-height:.82}.mast p{font-weight:500;font-size:15px;line-height:1.35}
-.lead{display:grid;gap:12px}.lead .pic{position:relative;border-radius:12px;overflow:hidden;width:100%}.lead .pic .stick{position:absolute;top:12px;inset-inline-start:12px;font-size:34px;padding:6px 12px 4px;transform:rotate(-4deg)}
-.lead h2{font-size:clamp(44px,13vw,68px)}.lead .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.list{display:grid;gap:4px 28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr))}
-.it{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-bottom:1px solid var(--line);padding-block:8px}.it>button:first-child{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;text-align:start;align-items:center}
-.it .pic{position:relative}.it .im{border-radius:8px}.it .stick{position:absolute;bottom:5px;inset-inline-start:5px;font-size:20px;padding:3px 6px 2px}
-.it b,.cv b{direction:ltr;text-align:right}.it b{font-weight:700;font-size:17px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.it .soft{display:block;font-weight:400;line-height:1.35;margin-top:2px}.it .fresh{color:var(--red);font-weight:700}
-.day{display:grid;gap:0}.when{font-size:28px;color:var(--red);padding-top:8px}
-.covs{display:grid;gap:18px 12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.cv{display:grid;gap:6px;align-content:start;position:relative}.cv>button:first-child{display:grid;gap:7px;text-align:start}.cv .im{border-radius:10px}
-.cv .stick{position:absolute;top:8px;inset-inline-start:8px;font-size:27px}.cv b{font-weight:700;font-size:16.500px;line-height:1.25}.cv .soft{line-height:1.35;font-weight:400}.cv .heart{position:absolute;top:8px;inset-inline-end:8px;background:var(--bg)}
-.scroll .cv{flex:0 0 132px}.scroll .cv .stick{font-size:22px}
-.nw{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-block:9px;color:inherit;text-decoration:none}.nw .im{border-radius:6px}.nw b{display:block;font-weight:500;line-height:1.35}
-.more{justify-self:stretch}.taste{display:grid;gap:9px}.taste div{display:grid;grid-template-columns:minmax(0,9.500em) minmax(0,1fr);gap:12px;align-items:center;font-weight:500}.taste i{height:15px;border-radius:3px;background:var(--red)}
-.note{font-size:14px;color:var(--soft);max-width:65ch}.ask{background:var(--fill);border-radius:14px;padding:18px;display:grid;gap:12px;justify-items:start}
-#reset{justify-self:start;min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--soft)}
-@media(min-width:760px){.lead{grid-template-columns:minmax(0,1.400fr) minmax(0,1fr);gap:26px;align-items:center}}
-@media(max-width:380px){.it>button:first-child{grid-template-columns:108px minmax(0,1fr)}}
-</style>
-<section id="today" hidden aria-label="היום"><div class="page"></div></section>
-<section id="recs" hidden aria-label="בשבילך"><div class="page"></div></section>
+<section id="recs" hidden aria-label="המלצות"><div class="page"></div></section>
+<section id="duel" hidden aria-label="מה משחקים"></section>
 <section id="mine" hidden aria-label="שלי"><div class="page"></div></section>
 </main>
 
-<style>
-nav{grid-area:nav;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px));background:var(--bg)}
-nav button{min-height:52px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;color:var(--soft);position:relative}nav [aria-current=page]{color:var(--red);font-weight:700}
-nav .n{position:absolute;top:2px;inset-inline-start:calc(50% + 6px);background:var(--redfill);color:#fff;border-radius:99px;font-size:13px;font-weight:700;padding:0 6px;line-height:19px;min-width:19px;text-align:center}
-@media(min-width:860px){body{grid-template:"head nav" auto "main main" minmax(0,1fr)/minmax(0,1fr) auto}nav{border:0;padding:4px var(--gut);gap:6px;grid-template-columns:repeat(4,auto)}nav button{display:flex;gap:8px;font-size:16px;padding:0 14px;min-height:44px;align-items:center}nav .n{position:static}}
-</style>
 <nav aria-label="ניווט">
-  <button data-t="swipe" aria-current="page"><svg viewBox="0 0 24 24"><rect x="8" y="4" width="12" height="16" rx="2.500"/><path d="M4.500 7v10"/></svg>לגלות</button>
-  <button data-t="today"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.500 8.500h7M8.500 12.500h7M8.500 16h4"/></svg>היום<span class="n" id="badge" hidden></span></button>
-  <button data-t="recs"><svg viewBox="0 0 24 24"><path d="M12 3.500l2.500 5.600 6 .6-4.500 4 1.300 6L12 16.600 6.700 19.700l1.300-6-4.500-4 6-.6z"/></svg>בשבילך</button>
-  <button data-t="mine"><svg viewBox="0 0 24 24"><path d="M12 20C5.700 15.400 3.500 12.300 3.500 9 3.500 6.400 5.400 4.500 7.800 4.500c1.700 0 3.200.9 4.200 2.500 1-1.600 2.500-2.500 4.200-2.500 2.400 0 4.300 1.900 4.300 4.500 0 3.300-2.200 6.400-8.500 11z"/></svg>שלי</button>
+  <button data-t="today" aria-current="page"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.500 8.500h7M8.500 12.500h7M8.500 16h4"/></svg>היום<span class="n" id="badge" hidden></span></button>
+  <button data-t="play"><svg viewBox="0 0 24 24"><rect x="8" y="4" width="12" height="16" rx="2.500"/><path d="M4.500 7v10"/></svg>לגלות</button>
+  <button data-t="duel"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5.500H4c0 3 1 4.500 3.300 4.800M17 5.500h3c0 3-1 4.500-3.300 4.800M12 14v3.500M8.500 20h7"/></svg>מה משחקים?</button>
+  <button data-t="mine"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg>שלי</button>
 </nav>
 
-<style>
-dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:min(100%,620px);max-width:100%;max-height:94%;border-radius:18px 18px 0 0;margin:auto auto 0;overflow:auto}dialog::backdrop{background:#000b}
-dialog .in{padding:14px 18px calc(22px + env(safe-area-inset-bottom,0px));display:grid;gap:12px}dialog .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}dialog [aria-pressed=true].like{box-shadow:inset 0 0 0 3px var(--ink)}
-dialog .btn.pass[aria-pressed=true]{background:var(--ink);color:var(--bg)}.tags{display:flex;flex-wrap:wrap;gap:6px}.card .tags{max-height:28px;overflow:hidden}.tags bdi{background:var(--fill);border-radius:7px;padding:3px 10px;font-size:14.500px}
-dialog a.link{color:inherit;font-weight:500;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center;justify-self:start}
-.x{position:sticky;top:10px;width:44px;height:44px;margin:10px 10px -54px;border-radius:50%;background:#141414;color:#fff;z-index:3;display:grid;place-items:center}
-#search .bar{position:sticky;top:0;background:var(--bg);display:flex;gap:8px;padding:14px 16px 10px;z-index:2}#code{min-height:50px;border-radius:12px;background:var(--fill);padding:0 14px;width:100%}#q{flex:1;min-height:50px;border-radius:12px;background:var(--fill);padding:0 16px;font-size:17px}#search{height:94%}#search .list{padding:0 16px 24px;display:block}
-#genres .g,.plats{display:flex;flex-wrap:wrap;gap:8px}
-#toast{position:fixed;inset-inline:16px;bottom:calc(140px + env(safe-area-inset-bottom,0px));margin:auto;width:fit-content;background:var(--ink);color:var(--bg);border-radius:12px;padding:15px 22px;font-weight:700;z-index:9}
-@media(min-width:640px){dialog{margin:auto;border-radius:18px}}
-</style>
 <dialog id="sheet" aria-label="פרטי משחק"></dialog>
 <dialog id="search" aria-label="חיפוש"><div class="bar"><input id="q" type="search" placeholder="שם של משחק" autocomplete="off" aria-label="שם של משחק"><button class="chip" data-close>סגירה</button></div><div class="list" id="found"></div></dialog>
-<dialog id="genres" aria-label="סינון"><button class="x" data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="in"><h3 style="padding-inline-start:52px">על מה משחקים?</h3><div class="g" data-plats></div><h3>איזה ז׳אנר?</h3><div class="g" id="glist"></div><button class="btn like" data-close>להציג משחקים</button></div></dialog>
-<dialog id="move" aria-label="העברת בחירות"><button class="x" data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="in"><h3 style="padding-inline-start:52px">העברה למכשיר אחר</h3><p>הבחירות נשמרות רק במכשיר הזה. כדי להעביר אותן, מעתיקים כאן קוד ומדביקים אותו במכשיר השני.</p><button class="btn like" id="copycode">להעתיק את הקוד שלי</button><label for="code">יש לך קוד ממכשיר אחר?</label><input id="code" autocomplete="off" placeholder="להדביק כאן" dir="ltr"><button class="btn" id="usecode">לטעון את הבחירות</button><p id="movemsg" class="soft" role="status"></p></div></dialog>
-<button id="toast" hidden>ההמלצות שלך מוכנות. לראות?</button>
+<dialog id="genres" aria-label="סינון"><button class="x" data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="in"><h3>על מה משחקים?</h3><div class="wrap" data-plats></div><h3>איזה ז׳אנר?</h3><div class="wrap" id="glist"></div><button class="btn go" data-close>להציג משחקים</button></div></dialog>
+<dialog id="move" aria-label="העברת בחירות"><button class="x" data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="in"><h3>העברה למכשיר אחר</h3><p>הבחירות נשמרות רק במכשיר הזה. כדי להעביר אותן, מעתיקים כאן קוד ומדביקים אותו במכשיר השני.</p><button class="btn go" id="copycode">להעתיק את הקוד שלי</button><label for="code">יש לך קוד ממכשיר אחר?</label><input id="code" autocomplete="off" placeholder="להדביק כאן" dir="ltr"><button class="btn" id="usecode">לטעון את הבחירות</button><p id="movemsg" class="soft" role="status"></p></div></dialog>
+<div id="toast" role="status" hidden></div>
 <div id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
-
+<script src="words.js"></script>
 <script src="engine.js"></script>
-<script>
-{
-const NEED = 3, KEY = "matchpoint-v1", DAY = 864e5;
-const STEAM = "https://shared.akamai.steamstatic.com/store_item_assets/", RAWG = "https://media.rawg.io/media/";
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
-const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20C5.700 15.400 3.500 12.300 3.500 9 3.500 6.400 5.400 4.500 7.800 4.500c1.700 0 3.200.9 4.200 2.500 1-1.600 2.500-2.500 4.200-2.500 2.400 0 4.300 1.900 4.300 4.500 0 3.300-2.200 6.400-8.500 11z"/></svg>';
-const CROSS = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
-const EXTRA_FIRST = ["grand-theft-aito-vi", "the-last-of-us-part-2", "bloodborne", "the-legend-of-zelda-breath-of-the-wild", "animal-crossing-2019", "super-mario-odyssey", "minecraft", "fornite-battle-royale"];
-const PLATS = [["pc", "PC"], ["ps", "PlayStation"], ["xb", "Xbox"], ["sw", "Nintendo Switch"], ["mob", "נייד"], ["old", "קונסולות ישנות"]];
-const FAMILY = { PC: "pc", PS5: "ps", PS4: "ps", "Xbox Series": "xb", "Xbox One": "xb", Switch: "sw", "Switch 2": "sw", iOS: "mob", Android: "mob" };
-const FIRST = [1245620,413150,3240220,730,1086940,1145360,367520,1174180,1091500,292030,105600,2379780,620,250900,3405690,2050650,252490,289070,427520,1426210,782330,1794680,945360,739630,2483190,489830,588650,1364780,1454400,1222670];
-const GENRES = [["הכול",null],["חדשים","new"],["Roguelike","Roguelike|Roguelite|Action Roguelike|Roguelike Deckbuilder|Bullet Heaven"],["Souls-like","Souls-like"],["RPG","RPG|Action RPG|JRPG|CRPG|Party-Based RPG|MMORPG|Tactical RPG"],["Metroidvania ופלטפורמה","Metroidvania|Platformer|2D Platformer|Precision Platformer|3D Platformer|Puzzle Platformer"],["Shooter","FPS|Shooter|Third-Person Shooter|Looter Shooter|Boomer Shooter|Hero Shooter|Top-Down Shooter|Extraction Shooter"],["Horror","Horror|Survival Horror|Psychological Horror"],["Strategy","Strategy|RTS|Turn-Based Strategy|4X|Grand Strategy|Tower Defense|Turn-Based Tactics|Auto Battler"],["Idle","Idler|Incremental|Clicker"],["Puzzle","Puzzle|Logic|Escape Room|Hidden Object|Sokoban"],["Survival","Survival|Open World Survival Craft|Base Building"],["Simulation","Simulation|Farming Sim|Life Sim|Automation|Colony Sim|Management|City Builder"],["Co-op","mode:c"],["סיפור","Story Rich|Visual Novel|Choices Matter|Walking Simulator|Interactive Fiction"],["קלפים","Card Game|Deckbuilding|Card Battler|Roguelike Deckbuilder"],["Racing","Racing|Driving|Automobile Sim"],["Sports","Sports|Football (Soccer)|Basketball|Football (American)|Golf|Hockey"],["Fighting","Fighting|2D Fighter|3D Fighter|Beat 'em up"],["חינם","free"]];
-const S = { p: {}, seen: [], plats: [], queue: [], tab: "swipe", list: 1, genre: 0, recGenre: 0, all: 0, shown: 12, newShown: 8 };
-let refill, ready = false, cards = new Map(), hist = [], built = null, fresh = [], soon = [], NEWS = null, started = false;
-
-/* ---------- picks and saving ---------- */
-const picks = () => { const o = {}; for (const id in S.p) if (S.p[id][0] !== null && Engine.by[id]) o[id] = S.p[id][0]; return o; };
-const count = v => Object.values(picks()).filter(x => x === v).length;
-const local = () => { try { localStorage.setItem(KEY, JSON.stringify({ p: S.p, seen: S.seen, plats: S.plats })); } catch {} };
-function setPick(id, v) { S.p[id] = [v, Date.now()]; local(); }
-function merge(o) { let ch = false; for (const id in o || {}) if (+id && Array.isArray(o[id]) && (!S.p[id] || o[id][1] > S.p[id][1])) { S.p[id] = [...o[id]]; ch = true; } return ch; }
-/* Moving picks between devices: a short code with the ids of liked, passed and skipped games. */
-const encode = () => [1, -1, 0].map(v => { let last = 0; return Object.entries(picks()).filter(x => x[1] === v).map(x => +x[0]).sort((a, b) => a - b).map(id => { const d = id - last; last = id; return d.toString(36); }).join("."); }).join("_");
-function decode(text) {
-  const code = String(text).trim().split("#i=").pop(), parts = code.split("_"); let n = 0;
-  if (parts.length !== 3 || !/^[0-9a-z._]*$/.test(code)) return -1;
-  parts.forEach((part, k) => { let id = 0; if (part) for (const d of part.split(".")) { id += parseInt(d, 36); if (Engine.by[id] && (!S.p[id] || S.p[id][0] === null)) { S.p[id] = [[1, -1, 0][k], Date.now() - n]; n++; } } });
-  if (n) { local(); S.queue = []; started = true; }
-  return n;
-}
-
-/* ---------- pieces ---------- */
-const own = (g, f) => f.startsWith("steam/") ? STEAM + f : STEAM + "steam/apps/" + g.id + "/" + f;
-const shotUrl = (g, k, big) => { let f = g.shots[k] || g.shots[0]; const r = f.startsWith("r:"); if (r) f = f.slice(2); return g.slug || r ? RAWG + (big ? "resize/1280/-/" : "crop/600/400/") + f : own(g, f).replace(/\.(jpg|png)$/, big ? ".1920x1080.$1" : ".600x338.$1"); };
-const image = (src, lazy) => `<img src="${esc(src)}" alt="" decoding="async"${lazy ? ' loading="lazy"' : ""} draggable="false">`;
-const shot = (g, k = 0, cls = "", lazy = true) => `<span class="im shot ${cls}" role="img" aria-label="צילום מסך מתוך ${esc(g.name)}">${image(shotUrl(g, k, cls && innerWidth >= 860), lazy)}</span>`;
-// Steam covers carry the title; RAWG pictures do not, so the name is written on them.
-const cov = g => g.slug ? `<span class="im cov">${image(RAWG + "crop/600/400/" + g.cover, true)}<em>${esc(g.name)}</em></span>`
-  : `<span class="im cov"><img src="${esc(own(g, g.cover))}" srcset="${esc(own(g, g.cover))} 300w, ${esc(own(g, g.cover).replace(/\.jpg$/, "_2x.jpg"))} 600w" sizes="(min-width:760px) 180px, 45vw" alt="" loading="lazy" decoding="async" draggable="false"></span>`;
-const gallery = g => { const n = Math.min(4, g.shots.length); return `<div class="gal" data-gal="${g.id}">${shot(g, 0, "hero", false)}${n > 1 ? `<div>${Array.from({ length: n }, (_, k) => `<button data-k="${k}" aria-pressed="${!k}" aria-label="תמונה ${k + 1}">${shot(g, k, "", false)}</button>`).join("")}</div>` : ""}</div>`; };
-const tags = (g, n) => `<div class="tags">${Object.keys(g.tags).slice(0, n).map(t => `<bdi>${esc(t)}</bdi>`).join("")}</div>`;
-const nm = g => `<bdi>${esc(g.name)}</bdi>`;
-const heart = g => `<button class="heart" data-heart="${g.id}" aria-pressed="${S.p[g.id]?.[0] === 1}" aria-label="${g.soon ? "מחכה ל" : "אהבתי את "}${esc(g.name)}">${HEART}</button>`;
-const KIND = "Action Roguelike|Roguelike Deckbuilder|Bullet Heaven|Souls-like|Metroidvania|Idler|Incremental|Survival Horror|Extraction Shooter|Looter Shooter|Boomer Shooter|Hero Shooter|City Builder|Colony Sim|Farming Sim|Tower Defense|Auto Battler|Deckbuilding|Open World Survival Craft|Automation|JRPG|CRPG|Tactical RPG|Turn-Based Tactics|Grand Strategy|4X|RTS|MMORPG|Precision Platformer|3D Platformer|Puzzle Platformer|2D Platformer|Visual Novel|Beat 'em up|2D Fighter|3D Fighter|Fighting|Walking Simulator|Racing|Football (Soccer)|Sports|Bullet Hell|Hack and Slash|Action RPG|Roguelite|Roguelike|Platformer|Third-Person Shooter|FPS|Party-Based RPG|RPG|Rhythm|Life Sim|Turn-Based Strategy|Card Game|Puzzle|Horror|Survival|Shooter|Management|Stealth|Point & Click|Strategy|Simulation|Action-Adventure|Arcade|Sandbox|Open World|Clicker".split("|");
-const SETTING = new Set("Sci-fi|Fantasy|Dark Fantasy|Cyberpunk|Post-apocalyptic|Space|Medieval|Historical|Mythology|Lovecraftian|Western|Steampunk|Zombies|Underwater|Pirates|World War II|War|Military|Gothic|Magic|Superhero|Dystopian|Alternate History|Dinosaurs|Mechs|Robots|Nature|Futuristic|Demons|Aliens|Vampires".split("|"));
-const LOOK = new Set("Pixel Graphics|Anime|Hand-drawn|Voxel|Retro|Cartoony|Cartoon|Minimalist|Colorful|Cute|Noir|Comic Book|1990's|1980s|Isometric|Top-Down|Side Scroller|Atmospheric|Relaxing|Cozy|Funny|Emotional|Cinematic|Abstract|Psychedelic".split("|"));
-// The tag that best names the genre: strong tags first, and specific ones before broad ones.
-const kind = g => g.kind ??= KIND.map((k, i) => [k, k in g.tags ? g.tags[k] + .3 * (1 - i / KIND.length) : 0]).reduce((a, b) => b[1] > a[1] ? b : a, [Object.keys(g.tags)[0], 0])[0];
-const modeText = g => g.mode.includes("s") ? g.mode.includes("c") ? "לבד או ב-Co-op" : g.mode.includes("p") ? "לבד או נגד אחרים" : "לשחקן יחיד" : g.mode.includes("c") ? "Co-op עם חברים" : g.mode.includes("p") ? "אונליין מול אחרים" : "";
-// Games without a written line get a sentence built from their tags.
-function about(g) {
-  if (g.he) return esc(g.he);
-  const k = kind(g), t = Object.keys(g.tags).filter(x => x !== k), set = t.find(x => SETTING.has(x)), look = t.find(x => LOOK.has(x));
-  const f = t.filter(x => x !== set && x !== look && !SETTING.has(x) && !LOOK.has(x) && !k.includes(x) && !x.includes(k)).slice(0, 2), b = x => `<bdi>${esc(x)}</bdi>`;
-  return `${b(k)}${set ? " בעולם " + b(set) : ""}${f.length ? ", עם " + f.map(b).join(" ו-") : ""}.${look ? ` בסגנון ${b(look)}.` : ""}${modeText(g) ? ` ${modeText(g)}.` : ""}`;
-}
-const local0 = d => { const [y, m, a] = d.split("-").map(Number); return new Date(y, m - 1, a); };
-const days = d => { const n = new Date(); return Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - local0(d)) / DAY); };
-const ago = d => { const n = days(d); return n <= 0 ? "היום" : n === 1 ? "אתמול" : n === 2 ? "לפני יומיים" : n < 31 ? `לפני ${n} ימים` : local0(d).toLocaleDateString("he-IL", { day: "numeric", month: "long" }); };
-const due = g => { if (!g.when) return "עוד אין תאריך"; const d = local0(g.date), y = d.getFullYear(); if (g.when === "y") return "במהלך " + y; if (g.when === "q") return `רבעון ${Math.floor(d.getMonth() / 3) + 1}, ${y}`; if (g.when === "m") return d.toLocaleDateString("he-IL", { month: "long", year: "numeric" }); const n = -days(g.date); return n <= 0 ? "היום" : n === 1 ? "מחר" : d.toLocaleDateString("he-IL", { day: "numeric", month: "long", ...(y !== new Date().getFullYear() ? { year: "numeric" } : {}) }); };
-const page = g => g.slug ? "https://rawg.io/games/" + encodeURIComponent(g.slug) : "https://store.steampowered.com/app/" + (+g.id) + "/";
-const score = g => g.soon ? "" : !g.slug ? `${g.pct}% אהבו ב-Steam` : g.meta ? `<bdi>Metacritic ${+g.meta}</bdi>` : g.rate ? `ציון <bdi>${+g.rate}/5</bdi>` : "";
-const facts = g => [g.soon ? due(g) : g.date ? "יצא " + ago(g.date) : g.year, `<bdi>${esc(kind(g))}</bdi>`, score(g), g.free ? "חינם" : ""].filter(Boolean).join(" · ");
-const plats = g => `<p class="pfs" aria-label="פלטפורמות">${g.pf.slice(0, 6).map(p => `<b><bdi>${esc(p)}</bdi></b>`).join("")}</p>`;
-const inPlat = g => !S.plats.length || S.plats.some(p => g.fam.has(p));
-const platChips = () => PLATS.map(([k, t]) => `<button class="chip" data-plat="${k}" aria-pressed="${S.plats.includes(k)}">${t}</button>`).join("");
-const CREDIT = 'הנתונים והתמונות מ-<a href="https://store.steampowered.com/" target="_blank" rel="noopener">Steam</a> ומ-<a href="https://rawg.io/" target="_blank" rel="noopener">RAWG</a>, והזכויות שייכות ליוצרי המשחקים.';
-const like = r => r.because.map(nm).join(" ואת ");
-const tuned = () => count(1) >= NEED;
-const matchOf = g => tuned() ? Engine.of(picks(), g) : null;
-const sticker = g => { const r = matchOf(g); return r && r.match >= 50 ? `<span class="stick">${r.match}%</span>` : ""; };
-const inGenre = i => { const f = GENRES[i][1]; if (!f) return () => true; if (f === "new") return g => !!g.date && !g.soon; if (f === "free") return g => !!g.free; if (f === "mode:c") return g => g.mode.includes("c"); const t = f.split("|"); return g => t.some(x => g.tags[x] >= .5); };
-
-/* ---------- discover ---------- */
-function whyLine(q, g) {
-  const r = matchOf(g);
-  if (g.date && !g.soon) return `${r && r.match >= 60 ? `<span class="stick">${r.match}%</span>` : ""}<span>חדש, יצא ${ago(g.date)}</span>`;
-  if (r && r.match >= 60 && r.because.length) return `<span class="stick">${r.match}%</span><span>כי אהבת את ${nm(r.because[0])}</span>`;
-  return q.why === "wild" ? "<span>משהו אחר ממה שראית עד עכשיו</span>" : q.why === "hit" ? "<span>אחד המשחקים הפופולריים ביותר</span>" : "";
-}
-function makeCard(q) {
-  const g = Engine.by[q.id], el = document.createElement("article"), w = whyLine(q, g);
-  el.className = "card";
-  el.innerHTML = `${gallery(g)}<div class="txt">${w ? `<div class="why">${w}</div>` : ""}<h2${g.name.length > 22 ? ' class="long"' : ""}>${nm(g)}</h2><p class="facts">${facts(g)}${g.slug ? ` · <a href="${page(g)}" target="_blank" rel="noopener">RAWG</a>` : ""}</p>${plats(g)}<p class="about">${about(g)}</p>${tags(g, 4)}</div>
-    <div class="verdict y"><span>${HEART}</span></div><div class="verdict n"><span>${CROSS}</span></div>`;
-  drag(el); return el;
-}
-function layout(fill = true) {
-  const p = picks(), none = !started && !Object.keys(p).length;
-  $("#first").hidden = !(none && S.tab === "swipe"); if (none && S.tab === "swipe") { $("#swipe").hidden = true; if (!$("#first").innerHTML) drawFirst(); return; }
-  const deck = $("#deck"), gen = inGenre(S.genre), keep = g => gen(g) && inPlat(g);
-  while (fill && S.queue.length < 4) { const n = Engine.next(p, S.queue.map(q => q.id), keep); if (!n) break; S.queue.push({ id: n.g.id, why: n.why }); }
-  deck.querySelector(".empty")?.remove();
-  const ids = S.queue.map(q => q.id);
-  for (const [id, el] of cards) if (!ids.includes(id)) { cards.delete(id); if (!el.classList.contains("out")) el.remove(); }
-  S.queue.forEach((q, i) => { let el = cards.get(q.id); if (!el) { el = makeCard(q); cards.set(q.id, el); deck.append(el); } el.dataset.i = i; el.style.zIndex = 10 - i; el.inert = i > 0; });
-  if (fill && !S.queue.length) deck.insertAdjacentHTML("beforeend", `<div class="empty"><h2>נגמרו המשחקים כאן</h2><p>${S.genre || S.plats.length ? "עברת על כל המשחקים בסינון הזה." : "עברת על כל הקטלוג. מחר מגיעים חדשים."}</p>${S.genre || S.plats.length ? '<button class="btn like" data-g0>להציג הכול</button>' : ""}</div>`);
-  for (const b of ["#no", "#yes", "#skip"]) $(b).disabled = !S.queue.length;
-  $("#undo").disabled = !hist.length;
-}
-function decide(v, dy = 0) {
-  if (!S.queue.length) return;
-  const q = S.queue.shift(), el = cards.get(q.id), g = Engine.by[q.id], before = count(1);
-  el.classList.remove("drag"); el.classList.add("out"); el.style.zIndex = 20;
-  el.querySelector(".y").style.opacity = v === 1 ? 1 : 0; el.querySelector(".n").style.opacity = v === -1 ? 1 : 0; void el.offsetWidth;
-  el.style.transform = v ? `translate(${v * (innerWidth * .75 + 340)}px,${dy * .5}px) rotate(${v * 16}deg)` : "translateY(-120vh)";
-  setTimeout(() => el.remove(), 300);
-  hist.push({ q, v }); setPick(q.id, v); $("#live").textContent = g.name + ": " + (v === 1 ? "אהבתי" : v ? "לא בשבילי" : "דילוג");
-  if (before === NEED - 1 && v === 1) { S.queue = S.queue.slice(0, 1); $("#toast").hidden = false; setTimeout(() => $("#toast").hidden = true, 6000); }
-  layout(false); clearTimeout(refill); refill = setTimeout(() => { layout(); badge(); }, 310);
-}
-function undo() {
-  const h = hist.pop(); if (!h) return;
-  setPick(h.q.id, null); S.queue = [h.q, ...S.queue.filter(x => x.id !== h.q.id)].slice(0, 4); layout();
-  const el = cards.get(h.q.id); el.classList.add("drag"); el.style.transform = h.v ? `translate(${h.v * innerWidth}px,0) rotate(${h.v * 14}deg)` : "translateY(-110vh)";
-  void el.offsetWidth; el.classList.remove("drag"); el.style.transform = "";
-}
-function setShot(gal, k) {
-  const g = Engine.by[gal.dataset.gal]; gal.dataset.now = k;
-  gal.querySelector(".hero img").src = shotUrl(g, k, innerWidth >= 860); gal.querySelectorAll("[data-k]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.k === k));
-}
-function drag(el) {
-  let x0, y0, dx = 0, dy = 0, id = null, t0 = 0, on = false;
-  const show = () => {
-    el.style.transform = dx ? `translate(${dx}px,${dy * .3}px) rotate(${dx / 28}deg)` : "";
-    el.querySelector(".y").style.opacity = Math.max(0, Math.min(1, dx / 90)); el.querySelector(".n").style.opacity = Math.max(0, Math.min(1, -dx / 90));
-  };
-  el.addEventListener("pointerdown", e => { if (e.button || id !== null || el.classList.contains("out")) return; id = e.pointerId; x0 = e.clientX; y0 = e.clientY; dx = dy = 0; t0 = e.timeStamp; on = false; });
-  el.addEventListener("pointermove", e => {
-    if (e.pointerId !== id) return; dx = e.clientX - x0; dy = e.clientY - y0;
-    if (!on) { if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return; on = true; el.setPointerCapture(id); el.classList.add("drag"); }
-    show();
-  });
-  const end = e => {
-    if (e.pointerId !== id) return; id = null; if (!on) return; el.classList.remove("drag");
-    const speed = Math.abs(dx) / Math.max(1, e.timeStamp - t0);
-    if (e.type === "pointerup" && (Math.abs(dx) > 90 || (Math.abs(dx) > 32 && speed > .5))) return decide(Math.sign(dx), dy);
-    dx = dy = 0; show();
-  };
-  el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
-}
-function drawFirst() {
-  const slugs = new Map(Engine.games.filter(g => g.slug).map(g => [g.slug, g.id])), more = EXTRA_FIRST.map(s => slugs.get(s)), ids = [];
-  for (let i = 0; i < FIRST.length; i++) { ids.push(FIRST[i]); if (i % 3 === 1 && more.length) ids.push(more.shift()); }
-  $("#first").innerHTML = `<div><h3>על מה משחקים?</h3><div class="scroll" data-plats style="margin-top:8px">${platChips()}</div></div><div><h3>מה כבר אהבת?</h3><p class="soft">סימון של כמה משחקים, וההמלצות מדויקות מההתחלה.</p></div>
-    <div class="g">${ids.filter(id => Engine.by[id]).map(id => `<button data-first="${id}" aria-pressed="false" aria-label="${esc(Engine.by[id].name)}">${cov(Engine.by[id])}<svg class="solid" viewBox="0 0 24 24"><path d="M12 20.500C5.500 15.600 3 12.400 3 8.900 3 6.200 5.100 4 7.700 4c1.700 0 3.300.9 4.300 2.400C13 4.900 14.600 4 16.300 4 18.900 4 21 6.200 21 8.900c0 3.500-2.500 6.700-9 11.600z"/></svg></button>`).join("")}</div>
-    <div class="row2"><button class="btn" id="fskip">דילוג</button><button class="btn like" id="fgo">יאללה, להתחיל</button></div>`;
-}
-
-/* ---------- today ---------- */
-const row = (g, sub) => `<div class="it"><button data-open="${g.id}"><span class="pic">${shot(g)}${sticker(g)}</span><span><b>${nm(g)}</b><span class="soft">${sub}</span></span></button>${heart(g)}</div>`;
-const unrated = g => { const v = S.p[g.id]?.[0]; return v !== 1 && v !== -1; };
-const forMe = min => { const p = picks(); return fresh.filter(g => inPlat(g) && unrated(g) && Engine.of(p, g).match >= min); };
-function badge() {
-  const old = new Set(S.seen);
-  const n = tuned() && S.seen.length ? forMe(78).filter(g => !old.has(g.id)).length : 0;
-  $("#badge").hidden = !n; $("#badge").textContent = n;
-}
-function drawToday() {
-  const box = $("#today .page"), me = tuned(), mine = me && !S.all, old = new Set(S.seen);
-  const isNew = g => old.size && !old.has(g.id);
-  const heat = g => g.n / (days(g.date) + 3);
-  let out = fresh.filter(g => unrated(g) && inPlat(g));
-  if (mine) { const p = picks(); const sc = g => { const r = Engine.of(p, g); return r.score + .28 * Math.exp(-days(g.date) / 25) + (isNew(g) ? .15 : 0); }; out = out.filter(g => Engine.of(p, g).match >= 58).sort((a, b) => sc(b) - sc(a)); }
-  else out.sort((a, b) => heat(b) - heat(a));
-  let up = soon.filter(g => S.p[g.id]?.[0] !== -1 && inPlat(g)); if (mine) up = up.filter(g => S.p[g.id]?.[0] === 1 || Engine.of(picks(), g).match >= 55);
-  const dated = up.filter(g => g.when === "d").sort((a, b) => a.date < b.date ? -1 : 1), far = up.filter(g => g.when !== "d");
-  const [a, ...rest] = out, r = a && matchOf(a), groups = [];
-  for (const g of dated.slice(0, 18)) { const t = due(g); groups.at(-1)?.t === t ? groups.at(-1).l.push(g) : groups.push({ t, l: [g] }); }
-  const when = built ? `עודכן ${ago(built.slice(0, 10))} ב-${new Date(built).toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" })}` : "";
-  box.innerHTML = `<div class="mast"><h2>${new Date().toLocaleDateString("he-IL", { weekday: "long" })}</h2><p>${new Date().toLocaleDateString("he-IL", { day: "numeric", month: "long", year: "numeric" })}<br><span class="soft">${when}</span></p></div>
-    ${me ? `<div class="scroll"><button class="chip" data-all="0" aria-pressed="${!S.all}">מתאים לי</button><button class="chip" data-all="1" aria-pressed="${!!S.all}">הכול, לפי פופולריות</button></div>` : `<div class="ask"><p>כרגע מוצגים כאן המשחקים הכי מדוברים. אחרי ${NEED} לייקים העמוד הזה מסתדר לפי הטעם שלך.</p><button class="btn like" data-t="swipe">לבחור משחקים</button></div>`}
-    ${a ? `<section class="lead"><button class="pic" data-open="${a.id}" aria-label="${esc(a.name)}">${shot(a)}${sticker(a)}</button><div class="lead" style="display:grid;grid-template-columns:minmax(0,1fr)"><h2>${nm(a)}</h2><p class="soft">${facts(a)}</p>${plats(a)}<p>${about(a)}${r?.because.length ? ` <b>כי אהבת את ${like(r)}.</b>` : ""}</p><div class="two"><button class="btn" data-pass="${a.id}">${CROSS}לא בשבילי</button><button class="btn like" data-likelead="${a.id}">${HEART}מעניין אותי</button></div></div></section>` : ""}
-    <section><h3>יצאו לאחרונה</h3><div class="list">${rest.slice(0, S.newShown).map(g => row(g, `${isNew(g) ? '<span class="fresh">נוסף מאז הביקור הקודם</span><br>' : ""}${ago(g.date)} · <bdi>${esc(kind(g))}</bdi><br><bdi>${esc(g.pf.slice(0, 3).join(", "))}</bdi>`)).join("") || "<p>אין כרגע משחקים חדשים שמתאימים לך. כדאי להציץ ב\"הכול\".</p>"}</div>${rest.length > S.newShown ? '<button class="btn more" data-morenew>עוד משחקים חדשים</button>' : ""}</section>
-    ${groups.length ? `<section><h3>בקרוב</h3><p class="soft">סימון בלב שומר את המשחק ברשימת "מחכה להם".</p><div>${groups.map(d => `<div class="day"><p class="tall when">${d.t}</p><div class="list">${d.l.map(g => row(g, `<bdi>${esc(kind(g))}</bdi><br><bdi>${esc(g.pf.slice(0, 3).join(", "))}</bdi>`)).join("")}</div></div>`).join("")}</div></section>` : ""}
-    ${far.length ? `<section><h3>רחוק יותר באופק</h3><div class="scroll">${far.slice(0, 40).map(g => cv(g, due(g))).join("")}</div></section>` : ""}
-    <section id="nwbox"></section>
-    <p class="note">אחוז ההתאמה מחושב מהדמיון בין המשחק למשחקים שאהבת. ${CREDIT}</p>`;
-  drawNews();
-  const ids = fresh.map(g => g.id); if (ids.some(id => !old.has(id))) { S.seen = ids; local(); } $("#badge").hidden = true;
-}
-async function drawNews() {
-  if (!NEWS) try { NEWS = await (await fetch("data/news.json?v=" + built)).json(); } catch { NEWS = []; }
-  const box = $("#nwbox"); if (!box) return;
-  let L = NEWS.filter(n => S.p[n.id]?.[0] === 1 && Engine.by[n.id]).slice(0, 12), t = "חדש במשחקים שאהבת";
-  if (!L.length) { t = "עדכונים במשחקים הגדולים"; L = NEWS.filter(n => Engine.by[n.id]?.n > 150000).slice(0, 6); }
-  box.innerHTML = L.length ? `<h3>${t}</h3><div class="list">${L.map(n => `<a class="nw" target="_blank" rel="noopener" href="https://store.steampowered.com/news/app/${+n.id}/view/${esc(n.gid)}">${cov(Engine.by[n.id])}<span><b><bdi>${esc(n.title)}</bdi></b><span class="soft">${nm(Engine.by[n.id])} · ${ago(n.date)}</span></span></a>`).join("")}</div>` : "";
-}
-
-/* ---------- for you ---------- */
-const cv = (g, sub) => `<div class="cv"><button data-open="${g.id}">${cov(g)}<b>${nm(g)}</b><span class="soft">${sub}</span></button>${sticker(g)}${heart(g)}</div>`;
-function drawRecs() {
-  const box = $("#recs .page"), p = picks(), n = count(1);
-  if (n < NEED) { box.innerHTML = `<section><h2>עוד ${NEED - n === 1 ? "לייק אחד" : NEED - n + " לייקים"} וזה נפתח</h2><p>צריך ${NEED} משחקים שאהבת כדי להבין את הטעם שלך.</p><div class="two" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn like" data-t="swipe">לבחור משחקים</button><button class="btn" data-find>לחפש משחק שאהבת</button></div></section>`; return; }
-  const R = Engine.recommend(p, S.shown, (f => g => f(g) && inPlat(g))(inGenre(S.recGenre))).filter(r => r.match >= 50);
-  box.innerHTML = `<section><h2>בשבילך</h2><p class="soft">לפי ${n} משחקים שאהבת, מתוך ${Engine.games.length.toLocaleString("he-IL")}.</p>
-    <div class="scroll">${GENRES.map(([t], i) => `<button class="chip" data-rg="${i}" aria-pressed="${S.recGenre === i}">${t}</button>`).join("")}</div></section>
-    <div class="covs">${R.map(r => cv(r.g, r.because.length ? "כי אהבת את " + nm(r.because[0]) : `<bdi>${esc(kind(r.g))}</bdi>`)).join("") || "<p>אין כאן התאמות טובות עדיין.</p>"}</div>
-    ${R.length >= S.shown ? '<button class="btn more" data-more>עוד המלצות</button>' : ""}
-    <section><h3>הטעם שלך</h3><div class="taste">${Engine.taste(p, 6).map(([t, w]) => `<div><bdi>${esc(t)}</bdi><i style="width:${Math.round(w * 100)}%"></i></div>`).join("")}</div></section><p class="note">${CREDIT}</p>`;
-}
-
-/* ---------- mine ---------- */
-function drawMine() {
-  const p = picks(), L = Engine.lists(p), sets = { 1: L.likes.filter(g => !g.soon), 2: L.likes.filter(g => g.soon), "-1": L.nopes, 0: L.skips };
-  const now = sets[S.list].sort((a, b) => S.p[b.id][1] - S.p[a.id][1]);
-  $("#mine .page").innerHTML = `<section><h2>שלי</h2><button class="btn" data-find style="justify-content:flex-start"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M20 20l-4.200-4.200"/></svg>להוסיף משחק שאהבת</button>
-    <div class="scroll">${[[1, "אהבתי"], [2, "מחכה להם"], [-1, "לא בשבילי"], [0, "דילגתי"]].map(([v, t]) => `<button class="chip" data-list="${v}" aria-pressed="${S.list === v}">${t} ${sets[v].length}</button>`).join("")}</div></section>
-    ${now.length ? `<div class="covs" style="grid-template-columns:repeat(auto-fill,minmax(100px,1fr))">${now.slice(0, 300).map(g => `<div class="cv"><button data-open="${g.id}" aria-label="${esc(g.name)}">${cov(g)}${g.soon ? `<span class="soft">${due(g)}</span>` : ""}</button></div>`).join("")}</div>` : "<p>אין כאן משחקים עדיין.</p>"}
-    <section><h3>על מה משחקים?</h3><div class="plats" data-plats>${platChips()}</div></section>
-    <div class="two" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-share>לשתף את האפליקציה</button><button class="btn" data-move>להעביר למכשיר אחר</button></div>
-    ${Object.keys(p).length ? '<button id="reset">לאפס את כל הבחירות</button>' : ""}<p class="note">${CREDIT}</p>`;
-}
-
-/* ---------- sheets ---------- */
-function openGame(id) {
-  const g = Engine.by[id]; if (!g) return;
-  const v = S.p[id]?.[0], r = matchOf(g), d = $("#sheet"), sim = Engine.similar(g, 10, inPlat), nw = (NEWS || []).find(n => n.id === g.id);
-  d.innerHTML = `<button class="x" data-close aria-label="סגירה">${CROSS}</button>${gallery(g)}<div class="in">${r && v !== 1 ? `<div class="why" style="display:flex;gap:9px;align-items:center">${sticker(g)}${r.because.length ? `<span>כי אהבת את ${like(r)}</span>` : ""}</div>` : ""}<h2>${nm(g)}</h2><p class="soft">${facts(g)}</p>${plats(g)}<p>${about(g)}</p>
-    <div class="two"><button class="btn pass" data-set="-1" aria-pressed="${v === -1}">${CROSS}לא בשבילי</button><button class="btn like" data-set="1" aria-pressed="${v === 1}">${HEART}${g.soon ? "מחכה לו" : "אהבתי"}</button></div>
-    ${tags(g, 11)}${modeText(g) ? `<p class="soft">${modeText(g)}</p>` : ""}
-    ${nw ? `<a class="link" target="_blank" rel="noopener" href="https://store.steampowered.com/news/app/${+g.id}/view/${esc(nw.gid)}">עדכון אחרון:&nbsp;<bdi>${esc(nw.title)}</bdi></a>` : ""}
-    <a class="link" target="_blank" rel="noopener" href="${page(g)}">לעמוד המשחק ב-${g.slug ? "RAWG" : "Steam"}</a>
-    <h3>דומים לו</h3><div class="scroll" style="--gut:18px">${sim.map(x => cv(x, `<bdi>${esc(kind(x))}</bdi>`)).join("")}</div></div>`;
-  d.dataset.id = id; if (!d.open) d.showModal(); d.scrollTop = 0;
-}
-function find() {
-  const q = $("#q").value.trim().toLowerCase(), box = $("#found");
-  const L = q.length < 2 ? Engine.pop?.slice(0, 20) || [] : Engine.games.map(g => { const n = g.name.toLowerCase(), i = n.indexOf(q); return [g, i < 0 ? -1 : (i ? n[i - 1] === " " ? 1 : 0 : 2) * 10 + Math.log10((g.n || 0) + 10)]; }).filter(x => x[1] >= 0).sort((a, b) => b[1] - a[1]).slice(0, 30).map(x => x[0]);
-  box.innerHTML = L.map(g => row(g, facts(g))).join("") || `<p style="padding:12px 0">לא מצאתי "${esc($("#q").value)}". כדאי לנסות את השם באנגלית.</p>`;
-}
-
-/* ---------- wiring ---------- */
-function draw() {
-  for (const t of ["swipe", "today", "recs", "mine"]) $("#" + t).hidden = S.tab !== t;
-  $("#first").hidden = true; $("#filter").hidden = S.tab !== "swipe"; $("#fname").textContent = S.genre ? GENRES[S.genre][0] : S.plats.length === 1 ? PLATS.find(x => x[0] === S.plats[0])[1] : S.plats.length ? S.plats.length + " פלטפורמות" : "הכול";
-  $$("nav button").forEach(b => b.dataset.t === S.tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  ({ swipe: layout, today: drawToday, recs: drawRecs, mine: drawMine })[S.tab]();
-  if (S.tab !== "today") badge();
-}
-function go(t) { S.tab = t; S.shown = 12; S.newShown = 8; $("#toast").hidden = true; draw(); $("main").scrollTop = 0; }
-function toggle(id, v) { const old = S.p[id]?.[0]; setPick(id, old === v ? null : v); S.queue = S.queue.filter(q => q.id !== id); $$(`[data-heart="${id}"]`).forEach(b => b.setAttribute("aria-pressed", S.p[id][0] === 1)); }
-const keepScroll = f => { const m = $("main"), y = m.scrollTop; f(); m.scrollTop = y; };
-document.addEventListener("click", e => {
-  if (!ready) return;
-  if (e.target.tagName === "DIALOG") return e.target.close();
-  const hero = e.target.closest(".hero"); if (hero) { const gal = hero.closest(".gal"), n = Math.min(4, Engine.by[gal.dataset.gal].shots.length); return setShot(gal, ((+gal.dataset.now || 0) + 1) % n); }
-  const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
-  if (d.k) setShot(b.closest(".gal"), +d.k);
-  else if ("close" in d) b.closest("dialog").close();
-  else if (d.heart) toggle(+d.heart, 1);
-  else if (d.open) { $("#search").open && $("#search").close(); openGame(+d.open); }
-  else if (d.set) { toggle(+$("#sheet").dataset.id, +d.set); $("#sheet").close(); }
-  else if (d.t) go(d.t);
-  else if (d.first) { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); const n = $$('#first [data-first][aria-pressed=true]').length; $("#fgo").textContent = n ? `להמשיך עם ${n}` : "יאללה, להתחיל"; }
-  else if (b.id === "fgo" || b.id === "fskip") { started = true; if (b.id === "fgo") $$('#first [data-first][aria-pressed=true]').forEach(x => setPick(+x.dataset.first, 1)); S.queue = []; draw(); }
-  else if (b.id === "yes") decide(1); else if (b.id === "no") decide(-1); else if (b.id === "skip") decide(0); else if (b.id === "undo") undo();
-  else if (b.id === "toast") go("recs");
-  else if (b.id === "filter") { $("#glist").innerHTML = GENRES.map(([t], i) => `<button class="chip" data-genre="${i}" aria-pressed="${S.genre === i}">${t}</button>`).join(""); $$("[data-plats]").forEach(x => x.innerHTML = platChips()); $("#genres").showModal(); }
-  else if (d.plat) { S.plats = S.plats.includes(d.plat) ? S.plats.filter(x => x !== d.plat) : [...S.plats, d.plat]; local(); S.queue = []; $$(`[data-plat="${d.plat}"]`).forEach(x => x.setAttribute("aria-pressed", S.plats.includes(d.plat))); }
-  else if ("share" in d) { const url = location.origin + location.pathname; if (navigator.share) navigator.share({ title: "מאצ׳פוינט", url }).catch(() => {}); else navigator.clipboard?.writeText(url).then(() => { b.textContent = "הקישור הועתק"; }).catch(() => {}); }
-  else if ("move" in d) { $("#movemsg").textContent = ""; $("#move").showModal(); }
-  else if (b.id === "copycode") { const c = encode(); (navigator.clipboard?.writeText(c) || Promise.reject()).then(() => $("#movemsg").textContent = "הקוד הועתק. עכשיו מדביקים אותו במכשיר השני.").catch(() => { $("#code").value = c; $("#code").select(); $("#movemsg").textContent = "אפשר להעתיק את הקוד מהשדה."; }); }
-  else if (b.id === "usecode") { const n = decode($("#code").value); $("#movemsg").textContent = n < 0 ? "הקוד לא תקין. כדאי להעתיק אותו שוב." : n ? `נטענו ${n} בחירות.` : "אין בקוד בחירות חדשות."; }
-  else if ("g0" in d) { S.genre = 0; S.plats = []; local(); S.queue = []; draw(); }
-  else if (d.genre) { S.genre = +d.genre; S.queue = []; $$("#glist .chip").forEach(x => x.setAttribute("aria-pressed", x === b)); }
-  else if (b.id === "find-open" || "find" in d) { $("#q").value = ""; Engine.pop ??= [...Engine.games].sort((a, b) => (b.n || 0) - (a.n || 0)); find(); $("#search").showModal(); $("#q").focus(); }
-  else if (d.all) { S.all = +d.all; S.newShown = 8; drawToday(); }
-  else if (d.pass || d.likelead) { setPick(+(d.pass || d.likelead), d.pass ? -1 : 1); keepScroll(drawToday); }
-  else if ("morenew" in d) { S.newShown += 12; keepScroll(drawToday); }
-  else if ("more" in d) { S.shown += 12; keepScroll(drawRecs); }
-  else if (d.rg) { S.recGenre = +d.rg; S.shown = 12; const x = b.parentElement.scrollLeft; keepScroll(drawRecs); $("#recs .scroll").scrollLeft = x; }
-  else if (d.list) { S.list = +d.list; drawMine(); }
-  else if (b.id === "reset") { if (!d.sure) { d.sure = 1; b.textContent = "בטוח? עוד לחיצה מוחקת הכול"; return; } for (const id in S.p) S.p[id] = [null, Date.now()]; S.queue = []; hist = []; started = false; $("#first").innerHTML = ""; local(); go("swipe"); }
-});
-$("#q").addEventListener("input", find);
-for (const s of ["#sheet", "#search"]) $(s).addEventListener("close", () => { if (S.tab === "mine" || S.tab === "recs") keepScroll(draw); else if (S.tab === "swipe") layout(); });
-for (const s of ["#genres", "#move"]) $(s).addEventListener("close", draw);
-// A cover that has no large version falls back to the small one.
-document.addEventListener("error", e => { const i = e.target; if (i.tagName === "IMG") { if (i.srcset) i.removeAttribute("srcset"); else i.style.visibility = "hidden"; } }, true);
-addEventListener("keydown", e => {
-  if (!ready || S.tab !== "swipe" || $("dialog[open]") || !$("#first").hidden || e.metaKey || e.ctrlKey || e.altKey) return;
-  const act = { ArrowRight: () => decide(1), ArrowLeft: () => decide(-1), ArrowDown: () => decide(0), ArrowUp: () => cards.get(S.queue[0]?.id)?.querySelector(".hero").click(), Backspace: undo }[e.key];
-  if (act) { e.preventDefault(); act(); }
-});
-
-async function start() {
-  try { const l = JSON.parse(localStorage.getItem(KEY)); if (l) { merge(l.p); S.seen = l.seen || []; S.plats = l.plats || []; } } catch {}
-  const load = async f => { const r = await fetch(f); if (!r.ok) throw r.status; return r.json(); };
-  try {
-    const meta = await load("data/meta.json"); built = meta.built;
-    $("#deck .empty").innerHTML = `<h3>טוען ${(+meta.games).toLocaleString("he-IL")} משחקים…</h3>`;
-    const games = await load("data/games.json?v=" + built);
-    for (const g of games) g.fam = new Set(g.pf.map(p => FAMILY[p] || "old"));
-    // Something that was "coming soon" when the list was built may be out by now.
-    Engine.init(games.filter(g => !(g.soon && g.when === "d" && days(g.date) > 2)));
-  } catch { $("#deck").innerHTML = '<div class="empty"><h3>המשחקים לא נטענו</h3><p>כדאי לבדוק את החיבור ולרענן.</p></div>'; return; }
-  fresh = Engine.games.filter(g => g.date && !g.soon); soon = Engine.games.filter(g => g.soon);
-  if (location.hash.startsWith("#i=")) { decode(location.hash); history.replaceState(null, "", location.pathname); }
-  ready = true; draw();
-}
-start();
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-}
-</script>
+<script src="app.js"></script>
 </body>
 </html>
