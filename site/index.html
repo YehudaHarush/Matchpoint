@@ -54,6 +54,7 @@ main{grid-area:main;overflow:auto;overscroll-behavior:contain;-webkit-overflow-s
 .gal{position:relative;display:grid;gap:4px;flex:none}.gal .hero{width:100%;cursor:pointer}.gal>div{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-inline:4px}
 .gal button{border-radius:5px;overflow:hidden;opacity:.62}.gal button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 2.500px var(--red)}
 .txt{padding:12px 16px 16px;display:grid;gap:7px;margin-block:auto}.txt h2{font-size:clamp(38px,11vw,50px);overflow-wrap:anywhere}
+.txt h2.long{font-size:clamp(30px,8.5vw,42px)}
 .txt .why{display:flex;align-items:center;gap:9px;font-weight:500;font-size:15px}
 .txt .facts{font-weight:500;color:var(--soft);font-size:15.500px}.txt .about{font-size:17px;line-height:1.45}
 .verdict{position:absolute;inset:0;display:grid;place-items:center;opacity:0;pointer-events:none;z-index:2}.verdict span{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;color:#fff}
@@ -223,7 +224,7 @@ function whyLine(q, g) {
 function makeCard(q) {
   const g = Engine.by[q.id], el = document.createElement("article"), w = whyLine(q, g);
   el.className = "card";
-  el.innerHTML = `${gallery(g)}<div class="txt">${w ? `<div class="why">${w}</div>` : ""}<h2>${nm(g)}</h2><p class="facts">${facts(g)}${g.slug ? ` · <a href="${page(g)}" target="_blank" rel="noopener">RAWG</a>` : ""}</p>${plats(g)}<p class="about">${about(g)}</p>${tags(g, 4)}</div>
+  el.innerHTML = `${gallery(g)}<div class="txt">${w ? `<div class="why">${w}</div>` : ""}<h2${g.name.length > 22 ? ' class="long"' : ""}>${nm(g)}</h2><p class="facts">${facts(g)}${g.slug ? ` · <a href="${page(g)}" target="_blank" rel="noopener">RAWG</a>` : ""}</p>${plats(g)}<p class="about">${about(g)}</p>${tags(g, 4)}</div>
     <div class="verdict y"><span>${HEART}</span></div><div class="verdict n"><span>${CROSS}</span></div>`;
   drag(el); return el;
 }
