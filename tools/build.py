@@ -165,7 +165,8 @@ def adult(r):
 def tidy(n):
     n = re.sub(r'\s+', ' ', re.sub('[™®©]', '', n)).strip(); n = re.sub(r'^[^\x00-\u024f]+\s*(?=[A-Za-z])', '', n); n = re.sub(r'\s*\((19|20)\d\d\)$', '', n)
     if n.isupper() and len(n) > 9 and ' ' in n and '.' not in n:
-        n = ' '.join(w.lower() if i and w in ('OF', 'THE', 'TO', 'IN', 'AND', 'A', 'FOR') else w if re.fullmatch(r'[IVX\d:]+', w) or len(w) <= 3 and w not in ('THE', 'OF', 'BOY', 'DAY', 'MAN', 'WAR', 'SUN') else w.capitalize() for i, w in enumerate(n.split(' ')))
+        words = n.split(' ')
+        n = ' '.join(w.lower() if i and words[i - 1][-1:] != ':' and w in ('OF', 'THE', 'TO', 'IN', 'AND', 'A', 'FOR') else w if re.fullmatch(r'[IVX\d:]+', w) or len(w) <= 3 and w not in ('THE', 'OF', 'BOY', 'DAY', 'MAN', 'WAR', 'SUN') else w.capitalize() for i, w in enumerate(words))
     return n
 
 MUTE = set("Singleplayer|Multiplayer|Controller|Female Protagonist|LGBTQ+|Nudity|Sexual Content|Violent|Gore|Great Soundtrack|Soundtrack|Indie|Early Access|Classic|Modern|Epic|Memes|VR|Free to Play|Remake|Moddable|Level Editor|Mouse only|Mouse Only|Touch-Friendly|Action|Adventure|2D|3D|Dating Sim|Romance|Beautiful|Sequel|Old School|Nostalgia|Short|Linear|Immersive|Science|Gambling|FMV|Faith|Split Screen|Third Person|First-Person|Replay Value|Experimental|Lore-Rich|2.5D|Stylized|Psychological|Music|Character Customization|Logic|Combat|Class-Based|Narrative|Narration|Dynamic Narration|Surreal|Dark|Realistic|Online Co-Op|Mature|Family Friendly|Casual|3D Vision|Masterpiece|Blood|Reboot|Based On A Novel|Movie|TrackIR|Voice Control|Asynchronous Multiplayer|Steam Machine|Hardware|Documentary|Feature Film|Crowdfunded|Kickstarter|Intentionally Awkward Controls|Tutorial|Unforgiving|Well-Written|Vikings|Snow|Mod|Gaming|Ambient|Instrumental Music|Quick-Time Events|Attack on Titan".split('|'))
