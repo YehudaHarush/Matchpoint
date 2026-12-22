@@ -6,7 +6,7 @@ RAWG adds the platforms of each game and the games that are not on Steam (PlaySt
 Output: site/data/games.json, news.json, meta.json.   Needs RAWG_API_KEY in the environment.
 Only the Python standard library is used.
 """
-import concurrent.futures as cf, datetime as dt, json, math, os, re, sys, threading, time, urllib.error, urllib.parse, urllib.request
+import concurrent.futures as cf, datetime as dt, json, math, os, re, sys, threading, time, unicodedata, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'site', 'data')
@@ -76,7 +76,7 @@ def steam_soon():
     return sorted([g for g in found if g['show'] and (g['date'] > NOW or not g['date'])], key=lambda g: pos[g['id']])
 
 NOTGAME = {'Hentai', 'NSFW', 'Utilities', 'Software', 'Animation & Modeling', 'Design & Illustration', 'Game Development', 'Video Production', 'Benchmark', 'Audio Production', 'Photo Editing', 'Web Publishing', 'Education', 'Software Training'}
-BADNAME = re.compile(r'playtest|dedicated server|\bdemo\b|soundtrack|\bost\b|artbook|art book|public test|\bSDK\b|wallpaper|prologue|\bbundle\b|season pass|\bDLC\b|starter pack|expansion pass|\bbeta\b|test server|\balpha \d|hitler|nazi\b|netanyahu|putin|trump\b|epstein|\bsex|hentai|cuck|for girls|\berotic|\bnude', re.I)
+BADNAME = re.compile(r'playtest|dedicated server|\bdemo\b|soundtrack|\bost\b|artbook|art book|public test|\bSDK\b|wallpaper|prologue|\bbundle\b|season pass|\bDLC\b|starter pack|expansion pass|\bbeta\b|test server|\balpha \d|hitler|nazi\b|netanyahu|putin|trump\b|epstein|\bsex|hentai|cuck|for girls|tentacle|\berotic|\bnude', re.I)
 
 KEEP = set(json.load(open(os.path.join(ROOT, 'tools', 'keep.json'))))   # games people may already have rated
 
@@ -102,6 +102,7 @@ SHORT = {'PC': 'PC', 'PlayStation 5': 'PS5', 'PlayStation 4': 'PS4', 'PlayStatio
          'Xbox Series S/X': 'Xbox Series', 'Xbox One': 'Xbox One', 'Xbox 360': 'Xbox 360', 'Xbox': 'Xbox', 'Nintendo Switch': 'Switch', 'Nintendo Switch 2': 'Switch 2',
          'Wii U': 'Wii U', 'Wii': 'Wii', 'GameCube': 'GameCube', 'Nintendo 64': 'N64', 'Nintendo 3DS': '3DS', 'Nintendo DS': 'DS', 'Nintendo DSi': 'DS', 'Game Boy Advance': 'GBA',
          'Game Boy Color': 'Game Boy', 'Game Boy': 'Game Boy', 'SNES': 'SNES', 'NES': 'NES', 'iOS': 'iOS', 'Android': 'Android', 'Dreamcast': 'Dreamcast', 'Genesis': 'Mega Drive'}
+MODERN = {'PC', 'PS5', 'PS4', 'Xbox Series', 'Xbox One', 'Switch', 'Switch 2'}
 ORDER = list(dict.fromkeys(SHORT.values()))
 
 def rslim(x):
@@ -117,7 +118,7 @@ def rawg_all():
         if len(L) > 3000: return L
     if not KEY: sys.exit('RAWG_API_KEY is missing')
     today = dt.date.today(); iso = lambda d: d.isoformat(); jobs = []
-    def add(pages, **q): jobs.extend(dict(q, page=p, page_size=40, ordering='-added') for p in range(1, pages + 1))
+    def add(pages, **q): jobs.extend(dict(q, page=p, page_size=40, ordering='-added', exclude_additions='true') for p in range(1, pages + 1))
     for y in range(2010, today.year + 1): add(12, dates=f'{y}-01-01,{y}-12-31')
     for y in range(1995, 2010): add(5, dates=f'{y}-01-01,{y}-12-31')
     add(6, dates='1975-01-01,1994-12-31')
@@ -135,8 +136,11 @@ def rawg_all():
 
 
 # ---------------------------------------------------------------- merging
+ROMAN = 'o i ii iii iv v vi vii viii ix x xi xii xiii xiv xv xvi'.split()
+
 def core(n):
-    n = re.sub(r'\((19|20)\d\d\)', '', n.lower().replace('&', 'and')).replace('ö', 'o').replace('é', 'e').replace('ū', 'u')
+    n = unicodedata.normalize('NFKD', re.sub(r'\([^)]*\)', '', n.lower().replace('&', 'and')))
+    n = re.sub(r'\b(ii|iii|iv|v|vi|vii|viii|ix|xi|xii|xiii|xiv|xv|xvi)\b', lambda m: str(ROMAN.index(m[1])), re.sub('[™®©\u0300-\u036f]', '', n))
     n = re.sub(r"\b(remastered|remaster|(definitive|complete|special|enhanced|legacy|anniversary|ultimate|gold|deluxe|standard|digital|premium) edition|enhanced|game of the year.*|goty.*|director.?s cut|the final cut)\b", '', n)
     return re.sub(r'[^a-z0-9]', '', n) or n
 
@@ -152,10 +156,14 @@ def uniq(L, key=lambda g: (core(g['name']), year(g['first']))):
         seen.setdefault(k, []).append(y); out.append(g)
     return out
 
+def adult(r):
+    t = {x.lower() for x in r['tags']}
+    return bool(t & {'nsfw', 'hentai', 'erotic', 'porn'} or t & {'sexual content', 'nudity'} and r['added'] < 700)
+
 def tidy(n):
     n = re.sub(r'\s+', ' ', re.sub('[™®©]', '', n)).strip(); n = re.sub(r'^[^\x00-\u024f]+\s*(?=[A-Za-z])', '', n); n = re.sub(r'\s*\((19|20)\d\d\)$', '', n)
     if n.isupper() and len(n) > 9 and ' ' in n and '.' not in n:
-        n = ' '.join(w if re.fullmatch(r'[IVX\d:]+', w) else w.lower() if i and w in ('OF', 'THE', 'TO', 'IN', 'AND', 'A') else w.capitalize() for i, w in enumerate(n.split(' ')))
+        n = ' '.join(w.lower() if i and w in ('OF', 'THE', 'TO', 'IN', 'AND', 'A', 'FOR') else w if re.fullmatch(r'[IVX\d:]+', w) or len(w) <= 3 and w not in ('THE', 'OF', 'BOY', 'DAY', 'MAN', 'WAR', 'SUN') else w.capitalize() for i, w in enumerate(n.split(' ')))
     return n
 
 MUTE = set("Singleplayer|Multiplayer|Controller|Female Protagonist|LGBTQ+|Nudity|Sexual Content|Violent|Gore|Great Soundtrack|Soundtrack|Indie|Early Access|Classic|Modern|Epic|Memes|VR|Free to Play|Remake|Moddable|Level Editor|Mouse only|Mouse Only|Touch-Friendly|Action|Adventure|2D|3D|Dating Sim|Romance|Beautiful|Sequel|Old School|Nostalgia|Short|Linear|Immersive|Science|Gambling|FMV|Faith|Split Screen|Third Person|First-Person|Replay Value|Experimental|Lore-Rich|2.5D|Stylized|Psychological|Music|Character Customization|Logic|Combat|Class-Based|Narrative|Narration|Dynamic Narration|Surreal|Dark|Realistic|Online Co-Op|Mature|Family Friendly|Casual|3D Vision|Masterpiece|Blood|Reboot|Based On A Novel|Movie|TrackIR|Voice Control|Asynchronous Multiplayer|Steam Machine|Hardware|Documentary|Feature Film|Crowdfunded|Kickstarter|Intentionally Awkward Controls|Tutorial|Unforgiving|Well-Written|Vikings|Snow|Mod|Gaming|Ambient|Instrumental Music|Quick-Time Events|Attack on Titan".split('|'))
@@ -235,7 +243,7 @@ def main():
         y, pf = year(g['first'] or g['date']), {'PC'}; first = y or 9999
         for r in by.get(core(g['name']), []):
             ry = ryear(r)
-            if not y or not ry or abs(y - ry) <= 4 or (r['steam'] and len(by[core(g['name'])]) == 1): used.add(r['rid']); pf |= set(r['pf']); first = min(first, ry or first)
+            if not y or not ry or ry >= y - 4 or (r['steam'] and len(by[core(g['name'])]) == 1): used.add(r['rid']); pf |= set(r['pf']); first = min(first, ry or first)
         row = steam_row(g, sorted(pf, key=ORDER.index))
         if first < row['year'] and first > 1970: row['year'] = first
         if str(g['id']) in he: row['he'] = he[str(g['id'])]
@@ -244,17 +252,19 @@ def main():
     for g in A:
         if g['n'] >= 10: steam_names.setdefault(core(g['name']), []).append(year(g['first']))
     extra = json.load(open(os.path.join(ROOT, 'tools', 'extra.json'))); known = {t.lower(): t for t in TAG.values()}; known.update({t: t for t in TAG.values()})
-    today, only = dt.date.today().isoformat(), []
+    today, only, dropped = dt.date.today().isoformat(), [], []
+    skip = lambda r, why: dropped.append(dict(slug=r['slug'], name=r['name'], why=why, added=r['added'], shots=len(r['shots']), steam=r['steam'], pf=r['pf'], released=r['released']))
     for r in sorted(R, key=lambda r: -r['added']):
         coming, recent = not r['released'] or r['released'] > today, bool(r['released']) and r['released'] >= day(FRESH)
         curated = r['slug'] in extra
-        if r['rid'] in used or not r['img'] or not r['pf'] or BADNAME.search(r['name']) or {'nsfw', 'hentai', 'sexual content', 'nudity', 'erotic'} & {t.lower() for t in r['tags']} and r['added'] < 1500: continue
+        if r['rid'] in used or not r['img'] or not r['pf'] or BADNAME.search(r['name']) or adult(r): continue
         if not re.search('[A-Za-z]{2}|^\\d+$', r['name']) or extra.get(r['slug'], {}).get('skip'): continue
         if not curated:
-            if len(r['shots']) < 3 or r['steam'] and not coming: continue
-            if r['added'] < (8 if coming else 4 if recent else 25): continue
+            if len(r['shots']) < (1 if r['added'] >= 300 else 3) or r['steam'] and not coming: skip(r, 'shots or steam'); continue
+            if r['added'] < (150 if not r['released'] else 6 if coming else 2 if recent else 25): continue
+            if (coming or recent) and not MODERN & set(r['pf']): continue
             if r['rc'] >= 10 and r['rating'] < 2.7: continue
-            if any(abs(z - ryear(r)) <= 3 for z in steam_names.get(core(r['name']), [])) and r['added'] < 400: continue
+            if any(abs(z - ryear(r)) <= 3 for z in steam_names.get(core(r['name']), [])) and r['added'] < 400: skip(r, 'weak on steam'); continue
         only.append(r)
     only = uniq(only, key=lambda r: (core(r['name']), ryear(r)))
     coming = [r for r in only if not r['released'] or r['released'] > today][:120]; past = [r for r in only if r['released'] and r['released'] <= today][:RAWG_MAX]
@@ -268,8 +278,8 @@ def main():
     report.update(built=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'), games=len(rows), steam_games=len(S), rawg_only=len(past), new=sum('date' in r and 'soon' not in r for r in rows), soon=sum('soon' in r for r in rows), news=len(news), platforms=count)
     if len(rows) < 6000 or report['new'] < 100: sys.exit(f'Too few games, keeping the previous version online: {report}')
     dump('games.json', rows); dump('news.json', news); json.dump(report, open(os.path.join(OUT, 'meta.json'), 'w'), indent=1)
-    top = [dict(slug=r['slug'], name=r['name'], pf=r['pf'], year=ryear(r), added=r['added'], genres=r['genres'], tags=r['tags'][:8]) for r in past[:400] + coming[:60]]
-    json.dump(top, open(os.path.join(OUT, 'rawg-top.json'), 'w'), ensure_ascii=False)
+    top = [dict(slug=r['slug'], name=r['name'], pf=r['pf'], year=ryear(r), added=r['added'], genres=r['genres'], tags=r['tags'][:8]) for r in past[:900] + coming[:90]]
+    json.dump(dict(top=top, dropped=dropped[:150]), open(os.path.join(OUT, 'rawg-top.json'), 'w'), ensure_ascii=False)
     print(json.dumps(report, indent=1)); print('done', round(time.time() - T0), 's')
 
 

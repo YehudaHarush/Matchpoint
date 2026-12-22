@@ -32,7 +32,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: .cache
-          key: rawg-2-${{ steps.day.outputs.today }}
+          key: rawg-3-${{ steps.day.outputs.today }}
       - name: Build the catalogue
         run: python3 tools/build.py
         env:
